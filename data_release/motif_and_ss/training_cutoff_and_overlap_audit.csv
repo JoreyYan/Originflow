@@ -1,0 +1,24 @@
+PDB_ID,Benchmark_Role,Deposition_Date,Initial_Release_Date,In_mmCIF_Mirror,In_metadata_csv,In_metadata_homoer_csv,In_pdbbind_csv,in_monocluster_pkl,in_pdbbind_pkl,in_merged_binder_pkl,in_base_384_pkl
+1BCF,Motif-17,1993-12-06,,True,False,False,False,False,False,False,False
+2KL8,Motif-17,2009-06-30,,True,False,False,False,False,False,False,False
+1PRW,Motif-17,2003-06-20,,True,False,False,False,False,False,False,False
+6EXZ,Motif-17,2017-11-10,,True,True,True,False,False,False,False,False
+3IXT,Motif-17,2009-09-04,,True,True,False,True,False,False,False,False
+1YCR,Motif-17;Motif+SS,1996-09-30,,True,False,False,False,False,False,False,False
+5IUS,Motif-17,2016-03-18,,True,True,False,True,False,False,False,False
+6E6R,Motif-17,2018-07-25,,True,True,True,False,False,False,False,False
+4ZYP,Motif-17,2015-05-21,,True,False,False,False,False,False,False,False
+5TRV,Motif-17,2016-10-27,,True,False,False,False,False,False,False,False
+6VW1,Motif-17,2020-02-18,,True,False,False,False,False,False,False,False
+5WN9,Motif-17,2017-07-31,,True,False,False,False,False,False,False,False
+1QJG,Motif-17,1999-06-24,,True,False,False,False,False,False,False,False
+7MRX,Motif-17,2021-05-10,,True,True,False,False,False,False,False,False
+5TPN,Motif-17,2016-10-20,,True,False,False,False,False,False,False,False
+5YUI,Motif-17,2017-11-22,,True,False,False,False,False,False,False,False
+4JHW,Motif-17,2013-03-05,,True,False,False,False,False,False,False,False
+1CLL,Motif+SS,1992-09-29,,True,True,True,False,False,False,False,False
+1FNA,Motif+SS,1994-01-11,,True,True,True,False,False,False,False,False
+1MM9,Motif+SS,2002-09-03,,True,True,True,False,False,False,False,False
+5O45,Binder-WetLab (PD-L1),2017-05-26,,True,False,False,False,False,False,False,False
+7RBY,Binder-WetLab (SARS-CoV-2 RBD),2021-07-06,,True,False,False,False,False,False,False,False
+1BJ1,Binder-WetLab (VEGF-A),1998-06-30,,True,False,False,True,False,False,False,False

@@ -1,0 +1,17 @@
+=== ORIGINFLOW TRAINING CORPUS CUTOFF & OVERLAP AUDIT ===
+
+metadata.csv rows=73767, unique 4-char PDB IDs=73801
+metadata_homoer.csv rows=29899, unique 4-char PDB IDs=29899
+pdbbind.csv rows=2852, unique PDB IDs=2852
+Entries starting with '8' or '9' in metadata.csv: 2627 (e.g. max lex = ['9icx', '9ilb', '9ins', '9jdw', '9ldb', '9ldt', '9lpr', '9lyz', '9mht', '9msi'])
+Checked 386 recent 8xxx mmCIF headers:
+  Latest initial release date observed: 2022-11-02 (PDB 8azs)
+  Latest deposition date observed:      2023-06-11 (PDB 8jpa)
+PKL allchainprocessd_40_450_monocluster.pkl: list(n=5376, unique_pdbs=0)
+PKL pdbbind_all_complex_2_1k_1k.pkl: list(n=864, unique_pdbs=0)
+PKL merged_binder_file.pkl: list(n=7349, unique_pdbs=0)
+PKL 2.6_all_all_1000_40_cutTrue_cutlength384_clusterTrue_forbase.pkl: list(n=17078, unique_pdbs=0)
+
+=== OVERLAP COUNTS ===
+Motif-17 (17 PDBs): in_mmCIF_mirror=17/17, in_metadata_csv=5/17, in_monocluster_pkl=0/17, in_base_384_pkl=0/17
+Binder-WetLab (3 PDBs): in_metadata_csv=0/3, in_pdbbind_csv=1/3, in_merged_binder_pkl=0/3

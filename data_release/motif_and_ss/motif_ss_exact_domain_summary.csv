@@ -1,0 +1,5 @@
+domain,n_conditions,samples_per_condition,n_samples,plddt_gt70_rmsd_lt1_count,plddt_gt70_rmsd_lt1_pct,plddt_gt70_rmsd_lt2_count,plddt_gt70_rmsd_lt2_pct,plddt_gt70_carmsd_lt2_count,plddt_gt70_carmsd_lt2_pct,best_plddt,min_rmsd,mean_plddt,mean_rmsd
+1CLL,3,100,300,56,18.67,59,19.67,59,19.67,89.81,0.214,61.72,0.691
+1FNA,5,100,500,0,0.0,0,0.0,0,0.0,96.62,1.724,52.97,3.549
+1MM9,2,100,200,0,0.0,2,1.0,2,1.0,73.54,0.998,54.55,1.832
+1YCR,6,100,600,7,1.17,75,12.5,71,11.83,84.82,0.687,61.43,1.544
