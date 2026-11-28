@@ -71,7 +71,7 @@ def main():
     parser.add_argument(
         '--pdb_dir',
         help='Path to the directory containing PDB files',
-        default='//home/junyu/project/binder_target/ni2k/',
+        default='./output',
     )
     args = parser.parse_args()
 

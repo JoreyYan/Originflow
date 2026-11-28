@@ -1,4 +1,5 @@
 # Configuration for target-conditioned protein binder design.
+# Includes a ready-to-run PD-L1 (PDB 5O45) example in examples/binder_5o45/.
 defaults:
   - binder
   - _self_
@@ -17,18 +18,18 @@ inference:
   # Sampling mode: "hotspot", "reference", or "basic"
   sampling_method: "hotspot"
 
-  # Target complex & binder length range
+  # Target complex & binder length range (PD-L1 5O45 example: com_idx=1 is target)
   target_com_idx: [1]
   min_length: 50
-  max_length: 120
-  num_samples: 100
+  max_length: 80
+  num_samples: 10
 
   # Hotspot-centered sampling parameters (0-based indices in preprocessed reference.pkl)
   hotspot: []
   fixed_by_chain: [1]
-  design_class_name: "target_example"
-  base_path: "../output/binder/target_example"
-  ref_path: "../output/binder/target_example/reference.pkl"
+  design_class_name: "pdl1_5o45"
+  base_path: "../output/binder/pdl1_5o45"
+  ref_path: "../examples/binder_5o45/reference.pkl"
 
   # Reference-chain sampling parameters
   fixed_com_idx: [1]

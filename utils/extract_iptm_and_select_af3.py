@@ -78,6 +78,6 @@ def extract_and_filter_iptm(root_dir):
     print("✅ 所有文件处理完毕。")
 
 if __name__ == "__main__":
-    root_dir = "/home/junyu/project/binder_target/gcpr1/preprocessed/__with_hotspot_fixed_chain_1/binder_by_sample_binder_bylength_hotspot_from90/ESMfoldmini_ca_seq8/structures_proteinx/selection_1st/AFPDB/"  # 替换为你包含 gpcr1 文件夹的上级目录
+    root_dir = "./output"  # 替换为你包含 gpcr1 文件夹的上级目录
 
     extract_and_filter_iptm(root_dir)

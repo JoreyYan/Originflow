@@ -21,7 +21,7 @@ def main():
 	# additional information
 	info = {}
 
-	paths = '/home/junyu/project/binder_target/5o45/pdbfinetunemode/500_steps/binder_pdbbind384_finetune_ssmask_again_a_bylen_pdbbind_/out_0711_ESMfold_mini_ca_seq8/chain_pdbs/'
+	paths = './output'
 	# pipeline._compute_chainpdb_scores(pdbs_dir=paths,structures_dir=paths,output_dir=paths+'/output/',verbose=None
 	# 					 )
 	pipeline._aggregate_tmscores(scores_dir=paths+'/output/scores/',output_dir=paths+'/output/',verbose=None)
@@ -29,9 +29,9 @@ def main():
 
 
 if __name__ == '__main__':
-	# pdbs_dir='/home/junyu/project/monomer_test/basemode/hybrid_sample_step500/sample/'
+	# pdbs_dir='./output'
 	# pdbs=glob.glob(os.path.join(pdbs_dir, '**_0_**.pdb'))
-	# dest_dir='/home/junyu/project/monomer_test/basemode/hybrid_sample_step500/sample_mini/'
+	# dest_dir='./output'
 	# for i in pdbs:
 	# 	pdb_name = i.split('/')[-1]
 	# 	lens=int(i.split('/')[-1].split('.')[0].split('_')[-1])
@@ -40,6 +40,6 @@ if __name__ == '__main__':
 	# 		destination_pdb = os.path.join(dest_dir, pdb_name)
 	# 		shutil.copy(source_pdb, destination_pdb)
 
-	# dirs=os.listdir('//home/junyu/project/monomer_test/RFdiffusion/motif/')
+	# dirs=os.listdir('./output')
 
 	main()

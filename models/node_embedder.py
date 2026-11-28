@@ -201,7 +201,9 @@ class NodeEmbedder_v2(nn.Module):
         ### sequence
         self.Seq_embed = nn.Embedding(num_embeddings=21, embedding_dim=self._cfg.c_AA_emb)
         alphabet = ''.join(rc.restypes_with_x)
-        aatype_pc_embed = aa_psy_che(indexfile='../data/AAindex1', lookup=alphabet)
+        import os as _os
+        _aaindex_path = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'data', 'AAindex1'))
+        aatype_pc_embed = aa_psy_che(indexfile=_aaindex_path, lookup=alphabet)
         self.register_buffer("aatype_pc_embed", aatype_pc_embed)
         self.Seq_linear = nn.Linear(in_features=self._cfg.c_AA_emb+self.aatype_pc_embed.shape[-1], out_features=self._cfg.c_AA_emb, bias=False)
 

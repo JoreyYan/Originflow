@@ -9,9 +9,9 @@ data:
     samples_per_eval_length: 5
     num_eval_lengths: 80
     min_eval_length: 400
-    csv_path: ./preprocessed/metadata.csv
-    pkl_file_path:  //home/junyu/project/frame-flow/data/3_all_all_1500_40_cutTrue_cutlength384_clusterTrue_mulcom_complex_forbase.pkl
-    #pkl_file_path: /media/junyu/DATA/rcsb_cluster/rcsb_homo_heto.pkl
+    csv_path: ./data/metadata.csv
+    pkl_file_path: ./data/train_dataset.pkl
+    #pkl_file_path: ./data/train_dataset.pkl
   loader:
     num_workers: 32
     prefetch_factor: 10
@@ -73,7 +73,7 @@ experiment:
   corrupt_mode: motif
   seed:
   num_devices: 1
-  warm_start: /home/junyu/project/frame-flow-main/experiments/ckpt/Proflow_motif/rcsbcluster30_fixtopo_motif_1000_update_all_finetune_right_motifmask_6layers_fape_384_steplr/2024-10-17_13-21-48/last.ckpt
+  warm_start: null
   warm_start_cfg_override: null
   use_swa: False
   batch_ot:

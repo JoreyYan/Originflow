@@ -12,7 +12,7 @@ from Bio.PDB import MMCIFParser
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # Define the base directory to search within.
-BASE_DIR = "/home/junyu/project/sym/motif_sym/paper_design/c"
+BASE_DIR = "./output"
 
 # Define the pattern to find all relevant JSON files.
 SEARCH_PATTERN = os.path.join(BASE_DIR, "c*", "result", "*", "*summary_confidences_0.json")

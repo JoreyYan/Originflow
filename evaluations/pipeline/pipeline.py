@@ -24,8 +24,8 @@ class Pipeline:
 		self,
 		inverse_fold_model,
 		fold_model,
-		tm_score_exec='packages/TMscore/TMscore',
-		tm_align_exec='packages/TMscore/TMalign'
+		tm_score_exec=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TMscore', 'TMscore')),
+		tm_align_exec=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TMscore', 'TMalign'))
 	):
 		self.inverse_fold_model = inverse_fold_model
 		self.fold_model = fold_model

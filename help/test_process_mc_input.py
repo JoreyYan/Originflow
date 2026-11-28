@@ -76,6 +76,6 @@ if __name__ == '__main__':
 
     # 示例使用
     input_str = "E400-510/20-45,A24-42,4-10,A64-82,0-5"
-    ref_data = du.read_pkl('/home/junyu/project/motif/rf_pdb_pkl/6vw1.pkl')
+    ref_data = du.read_pkl('./output')
     result = process_input(MotifSamplerMultiChain(input_str).get_final_output(), ref_data)
     print(result)

@@ -6,7 +6,9 @@ from Bio import PDB
 from inverse_fold_models.model import InverseFoldModel
 
 import sys
-sys.path.append('packages')
+_EVAL_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+if _EVAL_ROOT not in sys.path:
+	sys.path.insert(0, _EVAL_ROOT)
 
 from ProteinMPNN.protein_mpnn_utils import (
 	_scores,
@@ -24,7 +26,7 @@ class ProteinMPNN(InverseFoldModel):
 	"""
 
 	def __init__(self,
-		rootdir=os.path.join('packages', 'ProteinMPNN'),
+		rootdir=os.path.join(_EVAL_ROOT, 'ProteinMPNN'),
 		model_name='v_48_020',
 		device='cuda:0',
 		num_samples=8,
@@ -107,7 +109,7 @@ class ProteinMPNN(InverseFoldModel):
 
 		##############################################################
 
-		folder_for_outputs = '/home/junyu/project/motif_test/base_neigh/base_rcsbcluster30_fixtopo_motif_1000_fix_update_generateall/2024-06-02_00-02-49/last/motif_sym/sym_c3_test/sym_c3_cvode_sym_tempNone_500/MPNN_outputs'
+		folder_for_outputs = './output'
 
 		NUM_BATCHES = num_seq_per_target//batch_size
 		BATCH_COPIES = batch_size

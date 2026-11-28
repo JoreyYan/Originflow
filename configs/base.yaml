@@ -9,8 +9,8 @@ data:
     samples_per_eval_length: 5
     num_eval_lengths: 8
     min_eval_length: 500
-    csv_path: ./preprocessed/metadata.csv
-    pkl_file_path: /home/junyu/project/proflow_H800real/test/your_cleaned_file.pkl
+    csv_path: ./data/metadata.csv
+    pkl_file_path: ./data/train_dataset.pkl
   loader:
     num_workers: 32
     prefetch_factor: 10
@@ -71,7 +71,7 @@ experiment:
   corrupt_mode: base
   seed:
   num_devices: 1
-  warm_start: /home/junyu/project/frame-flow-main/experiments/ckpt/se3-fm/base_rcsbcluster30_fixtopo/2024-04-15_17-12-29/last.ckpt
+  warm_start: null
   warm_start_cfg_override: False
   use_swa: False
   batch_ot:

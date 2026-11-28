@@ -74,8 +74,8 @@ class Pipeline:
 		self,
 		inverse_fold_model,
 		fold_model,
-		tm_score_exec='packages/TMscore/TMscore',
-		tm_align_exec='packages/TMscore/TMalign'
+		tm_score_exec=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TMscore', 'TMscore')),
+		tm_align_exec=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TMscore', 'TMalign'))
 	):
 		self.inverse_fold_model = inverse_fold_model
 		self.fold_model = fold_model
@@ -102,10 +102,10 @@ class Pipeline:
 		# main pipeline
 		pdbs_dir = input_dir
 		sequences_dir=self._inverse_fold(pdbs_dir, output_dir, verbose)
-		#sequences_dir='//home/junyu/project/sym/base_neigh/ckpt/ss_sym/last_H800/motif_sym/sym_c6_cvode_sym_tempNone_500/MPNN_results//seqs/'
+		#sequences_dir='./output'
 
 		structures_dir = self._fold(sequences_dir, output_dir, verbose)
-		#structures_dir='//home/junyu/project/sym/base_neigh/ckpt/ss_sym/last_H800/motif_sym/sym_c6_cvode_sym_tempNone_500/ESMfold_results_8//structures/'
+		#structures_dir='./output'
 		scores_dir = self._compute_scores(pdbs_dir, structures_dir, output_dir, verbose)
 
 
@@ -266,9 +266,11 @@ class Pipeline:
 		):
 			domain_name = filepath.split('/')[-1].split('.')[0]
 			with open(filepath) as file:
-				seqs = [line.strip() for line in file if line[0] != '>']
-
-			del seqs[0]
+				lines = [line.strip() for line in file if line.strip()]
+			headers = [line for line in lines if line.startswith('>')]
+			seqs = [line for line in lines if not line.startswith('>')]
+			if headers and not headers[0].startswith('>T=') and len(seqs) > 1:
+				del seqs[0]
 
 
 
@@ -817,7 +819,7 @@ class Pipeline:
 		"""
 		Evaluate motif scaffolding (if applicable).
 		"""
-		#designs_dir='/home/junyu/project/monomer_test/base_neigh/rcsb_ipagnnneigh_cluster_motif_updateall_reeidx_homo_heto/2024-03-12_12-52-05/last_256/rcsb/motifdesign_cpmplex_pfode_temp1_400/'
+		#designs_dir='./output'
 		# sanity check
 		if info is None or 'motif_filepath' not in info:
 			return

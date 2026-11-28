@@ -16,7 +16,7 @@ mapping_dict = {'NA': 0, 'C': 1, 'E': 2, 'H': 3}
 # 使用 numpy 的 vectorize 方法来应用这个映射
 vectorized_mapping = np.vectorize(mapping_dict.get)
 
-file_path='/home/junyu/project/monomer_test/ss/alphabeta/'
+file_path='./output'
 
 pdbs = glob.glob(file_path + '*.pdb')
 

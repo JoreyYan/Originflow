@@ -1,21 +1,36 @@
 import os
+import sys
 import torch
 import torch.nn as nn
 import hydra
 import tqdm
 import re
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 from chroma.data.protein import Protein
 from typing import Optional
 from data.interpolant import Interpolant_10
-from models.flow_model import FlowModel_binder, FlowModel_binder_sidechain,FlowModel_seqdesign
+from models.flow_model import FlowModel_binder, FlowModel_binder_sidechain, FlowModel_seqdesign
 from data import utils as du
 from data.pdb_dataloader import sPdbDataset
 import numpy as np
 import random
 import datetime
-from utils import set_global_seed,save_cfg
-from data.utils import batch_align_structures,align_pred_to_true
+from utils import set_global_seed, save_cfg
+from data.utils import batch_align_structures, align_pred_to_true
 from data.pdb_dataloader import calculate_interface_residues_vtarget
+
+
+def resolve_path(p: str) -> str:
+    if os.path.isabs(p) or os.path.exists(p):
+        return p
+    cand_exp = os.path.normpath(os.path.join(os.path.dirname(__file__), p))
+    if os.path.exists(cand_exp):
+        return cand_exp
+    return os.path.normpath(os.path.join(REPO_ROOT, p.lstrip('./')))
 
 
 
@@ -55,12 +70,14 @@ class Proflow(nn.Module):
         # self._load_from_state_dict_forsidechain()
 
         self._model.eval()
-        self.Proflow = Interpolant_10(cfg.interpolant)
-        self.sample_step=cfg.interpolant.sampling.num_timesteps
+        interp_cfg = cfg.inference.interpolant if hasattr(cfg.inference, 'interpolant') else cfg.interpolant
+        self.Proflow = Interpolant_10(interp_cfg)
+        self.sample_step = interp_cfg.sampling.num_timesteps
 
     def _load_from_state_dict(self, ) -> None:
         print('load from state dict')
-        checkpoint = torch.load( self._inf_cfg.ckpt_path)
+        ckpt_path = resolve_path(self._inf_cfg.ckpt_path)
+        checkpoint = torch.load(ckpt_path, map_location=self.device)
         original_state_dict = checkpoint['state_dict']
         # 加载权重之前，先调整键名
         adjusted_state_dict = {k[len("model."):]: v for k, v in original_state_dict.items() if k.startswith("model.")}
@@ -106,14 +123,14 @@ class Proflow(nn.Module):
 
 
     def sample_binder(self,Target=0,design_num=1):
-        ref_pdb = '/home/junyu/project/binder_target/1nkp/nk/1nkp.pkl'
+        ref_pdb = './output/binder'
 
         model_name=self._exp_cfg.warm_start.split('/')[-3]
 
 
         design_name=ref_pdb.split('/')[-1].split('.')[0]
-        design_path='/home/junyu/project/binder_target/1nkp//'
-        ref_path='/home/junyu/project/binder_target/1nkp//reference.pkl'
+        design_path='./output/binder'
+        ref_path='./output/binder'
         # 检查文件是否存在
         if os.path.exists(ref_path):
             # 如果文件存在，执行的操作
@@ -171,14 +188,14 @@ class Proflow(nn.Module):
             +design_name+'_'+str(design_num)+'_design.pdb')
 
     def sample_binder_withside(self,Target=0,design_num=1):
-        # ref_pdb = '/home/junyu/project/binder_target/5o45/preprocessed/1ycr.pkl'
+        # ref_pdb = './output/binder'
 
         model_name=self._exp_cfg.warm_start.split('/')[-3]
 
 
         design_name='5o45'
-        design_path='/home/junyu/project/binder_target/5o45//'
-        ref_path='/home/junyu/project/binder_target/5o45/preprocessed/reference.pkl'
+        design_path='./output/binder'
+        ref_path='./output/binder'
         # 检查文件是否存在
         if os.path.exists(ref_path):
             # 如果文件存在，执行的操作
@@ -242,14 +259,14 @@ class Proflow(nn.Module):
             p.to_PDB(folder_path
             +design_name+'_'+str(design_num)+'_design.pdb')
     def sample_binder_withside_randomlen(self,Target=0,design_num=1,min_length=30):
-        # ref_pdb = '/home/junyu/project/binder_target/1nkp/nk/1nkp.pkl'
+        # ref_pdb = './output/binder'
 
         model_name=self._exp_cfg.warm_start.split('/')[-3]
 
 
 
-        design_path='/home/junyu/project/binder_target/1ycr/'
-        ref_path='/home/junyu/project/binder_target/1ycr/preprocessed/reference.pkl'
+        design_path='./output/binder'
+        ref_path='./output/binder'
 
         design_name=design_path.split('/')[-2]
         # 检查文件是否存在
@@ -341,14 +358,14 @@ class Proflow(nn.Module):
 
 
     def sample_binder_withside_randomlen_motifsample(self,Target=0,design_num=1,min_length=30):
-        # ref_pdb = '/home/junyu/project/binder_target/1nkp/nk/1nkp.pkl'
+        # ref_pdb = './output/binder'
 
         model_name=self._exp_cfg.warm_start.split('/')[-3]
 
 
 
-        design_path='/home/junyu/project/binder_target/1ycr/'
-        ref_path='/home/junyu/project/binder_target/1ycr/preprocessed/reference.pkl'
+        design_path='./output/binder'
+        ref_path='./output/binder'
 
         design_name=design_path.split('/')[-1]
         # 检查文件是否存在
@@ -455,8 +472,8 @@ class Proflow(nn.Module):
         model_name=self._inf_cfg.ckpt_path.split('/')[-3]
 
         design_class_name = '1bj1'
-        design_path = '/home/junyu/project/binder_target/1bj1/preprocessed/'
-        ref_path = '//home/junyu/project/binder_target/1bj1/preprocessed/reference.pkl'
+        design_path = './output/binder'
+        ref_path = './output/binder'
         # 检查文件是否存在
         if os.path.exists(ref_path):
             # 如果文件存在，执行的操作
@@ -716,8 +733,8 @@ class Proflow(nn.Module):
         """
         model_name = self._inf_cfg.ckpt_path.split('/')[-3]
         design_class_name = '1bj1'
-        design_path = '/home/junyu/project/binder_target/1bj1/preprocessed/'
-        ref_path = '//home/junyu/project/binder_target/1bj1/preprocessed/reference.pkl'
+        design_path = './output/binder'
+        ref_path = './output/binder'
 
         # 检查并创建文件
         if not os.path.exists(ref_path):
@@ -1011,9 +1028,9 @@ class Proflow(nn.Module):
 
     def sample_DYNbinder_bylength_hotspot(self, Target=[1], design_num=1, Length=30, hotspot=[], fixed_by_chain=None,
                                        design_class_name='gpcr',
-                                       base_path='/home/junyu/project/binder_target/1bj1/preprocessed',
-                                       ref_path='/home/junyu/project/binder_target/1bj1/preprocessed/reference.pkl',
-                                          add_path='/home/junyu/project/binder_target/1bj1/preprocessed/reference.pkl',
+                                       base_path='./output/binder',
+                                       ref_path='./output/binder',
+                                          add_path='./output/binder',
                                           add_target=None,
                                           add_fixed_by_chain=None):
         '''
@@ -1441,9 +1458,17 @@ class Proflow(nn.Module):
 
 @hydra.main(version_base=None, config_path="../configs", config_name="inference_binder")
 def main(cfg):
-    # make_fixed_mask()
-    # 使用cfg对象
+    seed = int(cfg.inference.seed) if getattr(cfg.inference, 'seed', None) is not None else 42
+    set_global_seed(seed)
 
+    # Resolve paths so script works from either repo root or experiments/
+    cfg.inference.ckpt_path = resolve_path(cfg.inference.ckpt_path)
+    cfg.inference.ref_path = resolve_path(cfg.inference.ref_path)
+    if not os.path.isabs(cfg.inference.output_dir):
+        cfg.inference.output_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), cfg.inference.output_dir))
+    if not os.path.isabs(cfg.inference.base_path):
+        cfg.inference.base_path = os.path.normpath(os.path.join(os.path.dirname(__file__), cfg.inference.base_path))
+    os.makedirs(cfg.inference.base_path, exist_ok=True)
 
     proflow = Proflow(cfg)
     a = 30  # 起始值

@@ -360,7 +360,7 @@ def main(args):
 
 
 if __name__ == "__main__":
-    process_fn('/home/junyu/project/binder_target/8x6r/8X6R.cif',max_resolution=3.,max_len=2000,write_dir='/home/junyu/project/binder_target/8x6r/')
+    process_fn('./output',max_resolution=3.,max_len=2000,write_dir='./output')
     # Don't use GPU
     os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
     os.environ["CUDA_VISIBLE_DEVICES"] = ""

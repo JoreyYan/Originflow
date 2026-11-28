@@ -21,7 +21,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     '--pdb_dir',
     help='Path to directory with PDB files.',
-    default='//home/junyu/project/originpaper/fig1/genie_v2/results/',
+    default='./output',
     type=str)
 parser.add_argument(
     '--num_processes',
@@ -32,7 +32,7 @@ parser.add_argument(
     '--write_dir',
     help='Path to write results to.',
     type=str,
-    default='//home/junyu/project/monomer_test/0821test/csv/')
+    default='./output')
 parser.add_argument(
     '--debug',
     help='Turn on for debugging.',

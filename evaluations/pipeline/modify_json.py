@@ -25,6 +25,6 @@ def modify_json(input_file, output_file):
 
 
 # 使用示例
-input_file = "/home/junyu/project/binder_target/1bj1/preprocessed/HOTSPOT_center_begin_chainW/binder_pdbbind384_finetune_ssmask_again_a_by_sample_binder_bylength_hotspot/ESMfold_mini_ca_seq8/designs/design/1bj1_chianw.json"
-output_file = "/home/junyu/project/binder_target/1bj1/preprocessed/HOTSPOT_center_begin_chainW/binder_pdbbind384_finetune_ssmask_again_a_by_sample_binder_bylength_hotspot/ESMfold_mini_ca_seq8/designs/design/1bj1_chianw_modified.json"
+input_file = "./output"
+output_file = "./output"
 modify_json(input_file, output_file)

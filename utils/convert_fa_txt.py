@@ -1,10 +1,10 @@
 import os
 import json
 
-input_fa_path =  "/home/junyu/project/sym/motif_sym/paper_design/c/c3/MPNN_results/seqs/af_strucutre/selection/MPNN_results/seqs/c3_025_07_14_22_00.fa"
+input_fa_path =  "./output"
 fa_filename = os.path.splitext(os.path.basename(input_fa_path))[0]
 output_json_dir = os.path.join(
-    "/home/junyu/project/sym/motif_sym/paper_design/c/c3/MPNN_results/seqs/af_strucutre/selection/MPNN_results//seqs/af3_json_inputs", fa_filename)
+    "./output", fa_filename)
 os.makedirs(output_json_dir, exist_ok=True)
 
 # 读取 fasta 文件，跳过第一个参考序列

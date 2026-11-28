@@ -23,7 +23,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     '--pdb_dir',
     help='Path to directory with PDB files.',
-    default='/home/junyu/project/Proflow/examples/sym_motif/nikel_4chains/',
+    default='./examples/sym_motif/nikel_4chains/',
     type=str)
 parser.add_argument(
     '--num_processes',

@@ -118,12 +118,34 @@ python experiments/Originflow_sym.py \
 ```
 
 ### 6. Target-Conditioned Binder Design
-1. Preprocess the target PDB into `reference.pkl` using `data/process_pdb_files.py` and `data/prepare_binder_data.py`.
-2. Configure target chain/hotspot paths in `configs/inference_binder.yaml` and run:
-   ```bash
-   python experiments/Originflow_binder.py
-   ```
-3. Run sequence design and refolding evaluation via `evaluations/pipeline/evaluate_binder_pdb.py`, followed by AlphaFold3 complex assessment.
+A ready-to-run PD-L1 (`5O45`) target example is included in `examples/binder_5o45/`:
+```bash
+python experiments/Originflow_binder.py inference.num_samples=10
+```
+To design against a custom target PDB, preprocess it with `data/process_pdb_files.py` and `data/prepare_binder_data.py`, then update `configs/inference_binder.yaml`.
+
+### 7. Sequence Design & Refolding Evaluation (ProteinMPNN + ESMFold)
+```bash
+# Monomer / Motif evaluation
+python evaluations/pipeline/evaluate_pdb.py \
+    --input_dir output/unconditional/motif/... \
+    --output_dir output/eval_monomer \
+    --num_samples 8
+
+# Target-conditioned binder evaluation (fix target chain A)
+python evaluations/pipeline/evaluate_binder_pdb.py \
+    --input_dir output/binder/pdl1_5o45 \
+    --output_dir output/eval_binder \
+    --fixed_chains A \
+    --num_samples 8
+```
+
+### Quick Verification (All 7 Modes + Evaluation)
+```bash
+GEN_PY=/path/to/originflow/bin/python \
+EVAL_PY=/path/to/esmfold/bin/python \
+bash scripts/smoke_test_all.sh
+```
 
 ---
 

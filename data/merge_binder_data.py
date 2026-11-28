@@ -2,7 +2,7 @@ import pickle
 
 # 定义两个pkl文件的路径
 pkl_file1 = '/media/junyu/DATA/pdbbind/reference.pkl'
-pkl_file2 = '/home/junyu/project/frame-flow/data/3_2_all_2048_40_cutTrue_cutlength360_clusterFalse_pdbbind_binder_target.pkl'
+pkl_file2 = './output'
 output_pkl = '/media/junyu/DATA/merged_binder_file.pkl'
 
 # 加载两个pkl文件的内容

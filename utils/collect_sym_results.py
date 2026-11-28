@@ -10,7 +10,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 
 # Define the base directory to search within.
 # Using os.path.expanduser to handle '~' if needed in the future.
-BASE_DIR = "/home/junyu/project/sym/motif_sym/paper_design/c"
+BASE_DIR = "./output"
 
 # Define the pattern to find all relevant JSON files.
 # This pattern looks for:

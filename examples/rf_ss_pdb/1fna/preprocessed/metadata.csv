@@ -1,0 +1,2 @@
+pdb_name,processed_path,raw_path,num_chains,quaternary_category,seq_len,modeled_seq_len,coil_percent,helix_percent,strand_percent,radius_gyration
+1fna,/home/junyu/project/Proflow/examples/rf_ss_pdb/1fna/preprocessed/1fna.pkl,/home/junyu/project/Proflow/examples/rf_ss_pdb/1fna/1fna.pdb,1,homomer,91,91,0.5384615384615384,0.0,0.46153846153846156,1.341231739108735

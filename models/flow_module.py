@@ -340,7 +340,7 @@ class FlowModule(LightningModule):
 
         self.interpolant._sample_cfg.num_timesteps = 500
 
-        self._sample_write_dir = '/home/junyu/project/monomer_test/homo_heto/monomder_ss/' + str(
+        self._sample_write_dir = './output' + str(
             self.interpolant._sample_cfg.num_timesteps) + '/sample/'
         os.makedirs(self._sample_write_dir, exist_ok=True)
 
@@ -513,7 +513,9 @@ class FlowModule(LightningModule):
         '''
 
         print('design for base , ',self.design_task)
-        self.interpolant._sample_cfg.num_timesteps=500
+        self.interpolant._sample_cfg.num_timesteps = getattr(
+            self._infer_cfg.interpolant.sampling, 'num_timesteps', 500
+        )
         methods='cvode_ss'
 
         pdb_name=self._cfg.pdb_name
@@ -706,7 +708,7 @@ class FlowModule(LightningModule):
         print(self._output_dir)
 
 
-        ref_pdb = '/home/junyu/project/motif/rf_pdb_pkl/5tpn.pkl'
+        ref_pdb = './output'
         domain=ref_pdb.split('/')[-1].split('.')[0]
         ref_data = du.read_pkl(ref_pdb)
         input_str="10-40,A163-181,10-40"
@@ -733,7 +735,7 @@ class FlowModule(LightningModule):
         designname=ref_pdb.split('/')[-1].split('.')[0]
         self._sample_write_dir=self._output_dir+f'/trysampleupdate_{designname}_{methods}_temp'+str(self.interpolant._cfg.temp)+'_'+str(self.interpolant._sample_cfg.num_timesteps)+'/'
 
-        #self._sample_write_dir='/home/junyu/project/monomer_test/base_neigh/rcsb_ipagnnneigh_cluster_motif_updateall_reeidx_homo_heto/2024-03-12_12-52-05/last_256/rcsb/motif_1bcf/'
+        #self._sample_write_dir='./output'
         os.makedirs(self._sample_write_dir, exist_ok=True)
         os.makedirs(self._sample_write_dir+'/native/', exist_ok=True)
         os.makedirs(self._sample_write_dir+'/motif_masks/', exist_ok=True)
@@ -830,7 +832,7 @@ class FlowModule(LightningModule):
         print(self._output_dir)
 
 
-        ref_pdb = '/home/junyu/project/motif/rf_pdb_pkl/5tpn.pkl'
+        ref_pdb = './output'
         domain=ref_pdb.split('/')[-1].split('.')[0]
         ref_data = du.read_pkl(ref_pdb)
         input_str="10-40,A163-181,10-40"
@@ -857,7 +859,7 @@ class FlowModule(LightningModule):
         designname=ref_pdb.split('/')[-1].split('.')[0]
         self._sample_write_dir=self._output_dir+f'/motif_motifdesign_{designname}_{methods}_temp'+str(self.interpolant._cfg.temp)+'_'+str(self.interpolant._sample_cfg.num_timesteps)+'/'
 
-        #self._sample_write_dir='/home/junyu/project/monomer_test/base_neigh/rcsb_ipagnnneigh_cluster_motif_updateall_reeidx_homo_heto/2024-03-12_12-52-05/last_256/rcsb/motif_1bcf/'
+        #self._sample_write_dir='./output'
         os.makedirs(self._sample_write_dir, exist_ok=True)
         os.makedirs(self._sample_write_dir+'/native/', exist_ok=True)
         os.makedirs(self._sample_write_dir+'/motif_masks/', exist_ok=True)

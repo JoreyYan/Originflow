@@ -10,6 +10,20 @@ from torch.utils.data import Dataset
 # 添加一个全局变量来存储seed
 GLOBAL_SEED = None
 
+from pathlib import Path
+from typing import Union
+from omegaconf import OmegaConf, DictConfig
+
+
+def save_cfg(cfg: DictConfig, out_dir: Union[str, Path], name: str = "config.yaml", resolve: bool = True):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    OmegaConf.save(cfg, out_dir / name, resolve=resolve)
+    import json
+    with open(out_dir / "config.json", "w", encoding="utf-8") as f:
+        json.dump(OmegaConf.to_container(cfg, resolve=resolve), f, ensure_ascii=False, indent=2)
+
+
 def set_global_seed(seed=42):
     """设置全局随机种子并将其存储在环境变量中"""
     # 将种子存储在环境变量中

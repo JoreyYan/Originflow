@@ -1549,7 +1549,7 @@ def clip_atomic_magnitudes_percentile(dX, percentile=0.9):
 
 
 def save_pdb(xyz, pdb_out="out.pdb"):
-    pdb_out='/home/junyu/project/chroma/exp/'+pdb_out
+    pdb_out='./output'+pdb_out
     ATOMS = ["N","CA","C","O"]
     out = open(pdb_out,"w")
     k = 0

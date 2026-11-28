@@ -29,9 +29,9 @@ def main(args,num_samples):
 
 
 if __name__ == '__main__':
-	# pdbs_dir='/home/junyu/project/monomer_test/basemode/hybrid_sample_step500/sample/'
+	# pdbs_dir='./output'
 	# pdbs=glob.glob(os.path.join(pdbs_dir, '**_0_**.pdb'))
-	# dest_dir='/home/junyu/project/monomer_test/basemode/hybrid_sample_step500/sample_mini/'
+	# dest_dir='./output'
 	# for i in pdbs:
 	# 	pdb_name = i.split('/')[-1]
 	# 	lens=int(i.split('/')[-1].split('.')[0].split('_')[-1])
@@ -40,13 +40,13 @@ if __name__ == '__main__':
 	# 		destination_pdb = os.path.join(dest_dir, pdb_name)
 	# 		shutil.copy(source_pdb, destination_pdb)
 
-	# dirs=os.listdir('//home/junyu/project/monomer_test/RFdiffusion/motif/')
+	# dirs=os.listdir('./output')
 
 	#names=['4jhw']  #'5trv','6e6r','6exz'
 
 
 
-	input_dir='//home/junyu/project/monomer_test/RFdiffusion/rf_sample/'
+	input_dir='./output'
 	output_dir=input_dir
 
 	parser = argparse.ArgumentParser()
