@@ -1,0 +1,3 @@
+Rg slope (nm/ns): 
+Potential slope (/ns): -26.400000
+Density slope (/ns): 0.692000

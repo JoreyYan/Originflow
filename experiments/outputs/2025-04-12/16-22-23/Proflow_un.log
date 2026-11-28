@@ -1,4 +1,0 @@
-[2025-04-12 16:22:23,080][__main__][INFO] - Starting inference with 1 GPUs
-[2025-04-12 16:22:23,080][__main__][INFO] - Saving results to /home/junyu/project/motif_test/base_neigh/../weight/motif/RECHECK_usemotifmodel_find_best_monomer
-[2025-04-12 16:22:23,083][__main__][INFO] - Saving inference config to /home/junyu/project/motif_test/base_neigh/../weight/motif/RECHECK_usemotifmodel_find_best_monomer/config.yaml
-[2025-04-12 16:22:24,566][__main__][INFO] - Using devices: [0]

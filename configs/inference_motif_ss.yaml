@@ -1,0 +1,41 @@
+# Configuration for joint motif scaffolding + secondary-structure conditioning.
+defaults:
+  - base_ss
+  - _self_
+
+inference:
+  lam: 1.0
+  name: motif_ss_design
+  seed: 42
+
+  ckpt_path: ../weight/motif_forbase_sscondition.ckpt
+  output_dir: ../output/motif_ss/
+  csv_path: ../examples/motifSS_PDB_Input_Data.csv
+  pkl_folder_path: ../examples/rf_ss_pdb/
+
+  use_gpu: True
+  num_gpus: 1
+
+  interpolant:
+    min_t: 1e-3
+    temp: ${inference.lam}
+    rots:
+      corrupt: True
+      sample_schedule: exp
+      exp_rate: 10
+    trans:
+      corrupt: True
+      sample_schedule: linear
+    sampling:
+      methods: cvode
+      num_timesteps: 200
+      sampling_method: heun  # 'euler' or 'heun'
+    self_condition: True
+
+  samples:
+    samples_per_length: 100
+    min_length: 400
+    max_length: 400
+    length_step: 10
+    length_subset: null
+    overwrite: False

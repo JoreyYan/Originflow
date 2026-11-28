@@ -1,24 +1,37 @@
 import os
+import sys
 import time
 import random
 import numpy as np
 import hydra
 import torch
-import GPUtil
 import pandas as pd
 import tqdm
 from datetime import datetime
-from pytorch_lightning import Trainer
 from omegaconf import DictConfig, OmegaConf
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 from experiments import utils as eu
 from models.flow_module import FlowModule
 from data import utils as du
 from data.m2 import MotifSampler, MotifSamplerMultiChain
 from data.pdb_dataloader import mapping_dict, vectorized_mapping
-from torch.utils.data import DataLoader
+from utils import set_global_seed
 
 torch.set_float32_matmul_precision('high')
 log = eu.get_pylogger(__name__)
+
+
+def resolve_path(p: str) -> str:
+    if os.path.isabs(p) or os.path.exists(p):
+        return p
+    cand_exp = os.path.normpath(os.path.join(os.path.dirname(__file__), p))
+    if os.path.exists(cand_exp):
+        return cand_exp
+    return os.path.normpath(os.path.join(REPO_ROOT, p.lstrip('./')))
 
 
 class Sampler:
@@ -29,17 +42,16 @@ class Sampler:
         Args:
             cfg: inference config.
         """
-        ckpt_path = cfg.inference.ckpt_path
+        ckpt_path = resolve_path(cfg.inference.ckpt_path)
         ckpt_dir = os.path.dirname(ckpt_path)
         try:
             ckpt_cfg = OmegaConf.load(os.path.join(ckpt_dir, 'config.yaml'))
-
-            del ckpt_cfg.model
-            # Set-up config.
+            if 'model' in ckpt_cfg:
+                del ckpt_cfg.model
             OmegaConf.set_struct(cfg, False)
             OmegaConf.set_struct(ckpt_cfg, False)
             cfg = OmegaConf.merge(cfg, ckpt_cfg)
-        except:
+        except Exception:
             OmegaConf.set_struct(cfg, False)
 
         cfg.experiment.checkpointer.dirpath = './'
@@ -47,18 +59,22 @@ class Sampler:
         self._cfg = cfg
         self._infer_cfg = cfg.inference
         self._samples_cfg = self._infer_cfg.samples
-        self._rng = np.random.default_rng(self._infer_cfg.seed)
+        seed = int(self._infer_cfg.seed) if self._infer_cfg.seed is not None else 42
+        set_global_seed(seed)
+        self._rng = np.random.default_rng(seed)
 
-        # Set-up directories to write results to
-        # Simplified output path: directly to output/motif_ss
-        self._output_dir = self._infer_cfg.output_dir
+        out_root = self._infer_cfg.output_dir
+        if not os.path.isabs(out_root):
+            out_root = os.path.normpath(os.path.join(os.path.dirname(__file__), out_root))
+        self._output_dir = out_root
         os.makedirs(self._output_dir, exist_ok=True)
         log.info(f'Base output directory: {self._output_dir}')
 
-        # Read checkpoint and initialize module.
+        self._device = 'cuda:0' if (self._infer_cfg.use_gpu and torch.cuda.is_available()) else 'cpu'
         self._flow_module = FlowModule.load_from_checkpoint(
-            checkpoint_path=ckpt_path, strict=True
+            checkpoint_path=ckpt_path, strict=True, map_location=self._device
         )
+        self._flow_module.to(self._device)
         self._flow_module.eval()
         self._flow_module._infer_cfg = self._infer_cfg
         self._flow_module._samples_cfg = self._samples_cfg
@@ -106,18 +122,6 @@ class Sampler:
             raise ValueError(f"Invalid motif definition: {motif_def}")
 
     def run_sampling(self, pdb_input_list, pkl_folder_path):
-        devices = GPUtil.getAvailable(
-            order='memory', limit=8)[:self._infer_cfg.num_gpus]
-        log.info(f"Using devices: {devices}")
-        trainer = Trainer(
-            accelerator="gpu",
-            strategy="ddp",
-            devices=devices,
-            precision=32,
-        )
-
-        # trainer.predict(self._flow_module, dataloaders=dataloader)
-
         # Generate timestamp for this run
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         log.info(f"Run timestamp: {timestamp}")
@@ -272,22 +276,17 @@ class Sampler:
 
 @hydra.main(version_base=None, config_path="../configs", config_name="inference_motif_ss")
 def run(cfg: DictConfig) -> None:
-    lam = [1]
+    lam = [cfg.inference.lam if cfg.inference.lam is not None else 1.0]
     for l0 in lam:
         cfg.inference.lam = l0
 
-        # Read model checkpoint.
         log.info(f'Starting inference with {cfg.inference.num_gpus} GPUs')
         start_time = time.time()
 
         sampler = Sampler(cfg)
 
-        # Read ref_pdb and input_str from CSV
-        # Note: Input column format: "scaffold_ss,motif_region"
-        # e.g., "CEEEEEECCCCCCEEEEEECCCHHHHHHHHHHHHHCCCCCC,A41-56"
-        csv_path = "../examples/1fna_motifSS_PDB_Input_Data.csv"
-        # New path structure: rf_ss_pdb/{PDB_NAME}/preprocessed/{PDB_NAME}.pkl
-        pkl_folder_path = "../examples/rf_ss_pdb/"
+        csv_path = resolve_path(getattr(cfg.inference, 'csv_path', '../examples/motifSS_PDB_Input_Data.csv'))
+        pkl_folder_path = resolve_path(getattr(cfg.inference, 'pkl_folder_path', '../examples/rf_ss_pdb/'))
         df = pd.read_csv(csv_path)
         pdb_input_list = df[['Name', 'Input']].values.tolist()
 

@@ -1,0 +1,12 @@
+Read 4 sets of 1 points, dt = 1
+
+                                      std. dev.    relative deviation of
+                       standard       ---------   cumulants from those of
+set      average       deviation      sqrt(n-1)   a Gaussian distribition
+                                                      cum. 3   cum. 4
+SS1   2.474570e+00   0.000000e+00   0.000000e+00       0.000    0.000
+SS2   1.882880e+00   0.000000e+00   0.000000e+00       0.000    0.000
+SS3   2.162330e+00   0.000000e+00   0.000000e+00       0.000    0.000
+SS4   2.006510e+00   0.000000e+00   0.000000e+00       0.000    0.000
+
+The number of points is smaller than 4, can not make an error estimate

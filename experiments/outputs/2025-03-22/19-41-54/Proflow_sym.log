@@ -1,3 +1,0 @@
-[2025-03-22 19:41:54,412][__main__][INFO] - Starting inference with 1 GPUs
-[2025-03-22 19:41:54,412][__main__][INFO] - Saving results to /home/junyu/project/sym/base_neigh/ckpt/ss_sym/last_H800/motif_sym
-[2025-03-22 19:41:54,415][__main__][INFO] - Saving inference config to /home/junyu/project/sym/base_neigh/ckpt/ss_sym/last_H800/motif_sym/config.yaml

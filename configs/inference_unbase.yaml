@@ -1,22 +1,18 @@
-# Configuration for inference on SE(3) diffusion experiments.
+# Configuration for unconditional monomer generation (base model, CVODE / PFODE-Heun).
 defaults:
-  - motif
+  - base
   - _self_
 
-
-design_task: mono_cvsample
+design_task: monomer_cvode
 inference:
+  lam: 1.0
+  precision: 32
+  name: "${inference.precision}_${design_task}"
+  seed: 42
 
-  # Use this to write with date-time stamp.
-  lam:
-  name: RECHECK_usebasemodel_1
-  seed:
-
-  ckpt_path: ../weight/last.ckpt
-  ckpt_motif_path:  ../weight/motif.ckpt
-
-
-  output_dir: /home/junyu/project/motif_test/base_neigh/
+  ckpt_path: ../weight/baselast.ckpt
+  ckpt_motif_path: ../weight/motif.ckpt
+  output_dir: ../output/unconditional/
 
   use_gpu: True
   num_gpus: 1
@@ -33,26 +29,14 @@ inference:
       corrupt: True
       sample_schedule: linear
     sampling:
-      methods: cvode
-      num_timesteps: 200
+      methods: cvode  # 'cvode' or 'heun_pfode'
+      num_timesteps: 500
     self_condition: True
 
   samples:
-
-    # Number of backbone samples per sequence length.
-    samples_per_length: 5
-
-    # Minimum sequence length to sample.
-    min_length: 40
-
-    # Maximum sequence length to sample.
-    max_length: 601
-
-    # gap between lengths to sample. i.e. this script will sample all lengths
-    # in range(min_length, max_length, length_step)
+    samples_per_length: 10
+    min_length: 100
+    max_length: 300
     length_step: 50
-
-    # Subset of lengths to sample. If null, sample all targets.
     length_subset: null
-
     overwrite: False

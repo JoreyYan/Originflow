@@ -1,3 +1,0 @@
-[2025-03-22 19:29:38,969][__main__][INFO] - Starting inference with 1 GPUs
-[2025-03-22 19:29:38,969][__main__][INFO] - Saving results to /home/junyu/project/motif_test/base_neigh/rcsbcluster30_fixtopo_motif_1000_update_all_finetune_right_motifmask/2024-07-31_00-56-10/epoch=122-step=556452/motifmodel_design_for_motif_zeros_updatemotif_area
-[2025-03-22 19:29:38,972][__main__][INFO] - Saving inference config to /home/junyu/project/motif_test/base_neigh/rcsbcluster30_fixtopo_motif_1000_update_all_finetune_right_motifmask/2024-07-31_00-56-10/epoch=122-step=556452/motifmodel_design_for_motif_zeros_updatemotif_area/config.yaml

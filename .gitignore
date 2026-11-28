@@ -1,0 +1,43 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+
+# IDE & OS
+.idea/
+.vscode/
+.claude/
+.DS_Store
+.~lock.*
+
+# Large checkpoints (hosted on Zenodo / Google Drive)
+weight/*.ckpt
+weight/**/*.ckpt
+*.ckpt
+*.pt
+*.pth
+
+# Training & inference runtime logs / outputs
+output/
+lightning_logs/
+experiments/outputs/
+experiments/inference_outputs/
+experiments/lightning_logs/
+experiments/ckpt/
+experiments/wandb/
+wandb/
+outputs/
+*.log
+*.tfevents*
+
+# Large intermediate caches & preprocessed binaries
+**/.cache/
+examples/rf_ss_pdb/*/preprocessed/
+examples/rf_ss_pdb/preprocessed/
+examples/rf_ss_pdb/2GB1/
+examples/sym_motif/*/preprocessed/
+examples/sym_motif/nikel*/
+loss_records/

@@ -1,19 +1,17 @@
-# Configuration for inference on SE(3) diffusion experiments.
+# Configuration for functional motif scaffolding.
 defaults:
   - base
   - _self_
 
 inference:
-
-  # Use this to write with date-time stamp.
-  lam:
-  name: motifmodel_design_for_motif_zeros_updatemotif_area
-  seed:
-
+  lam: 1.0
+  name: motif_scaffolding
+  seed: 42
 
   ckpt_path: ../weight/motif.ckpt
-
-  output_dir: /home/junyu/project/motif_test/base_neigh/
+  output_dir: ../output/motif/
+  csv_path: ../examples/motif_PDB_Input_Data.csv
+  pkl_folder_path: ../examples/rf_pdb_pkl/
 
   use_gpu: True
   num_gpus: 1
@@ -30,25 +28,13 @@ inference:
       sample_schedule: linear
     sampling:
       methods: cvode
-      num_timesteps: 1000
+      num_timesteps: 500
     self_condition: True
 
   samples:
-
-    # Number of backbone samples per sequence length.
-    samples_per_length: 1
-
-    # Minimum sequence length to sample.
+    samples_per_length: 100
     min_length: 400
-
-    # Maximum sequence length to sample.
     max_length: 400
-
-    # gap between lengths to sample. i.e. this script will sample all lengths
-    # in range(min_length, max_length, length_step)
     length_step: 10
-
-    # Subset of lengths to sample. If null, sample all targets.
     length_subset: null
-
     overwrite: False

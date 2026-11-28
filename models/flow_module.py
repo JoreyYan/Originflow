@@ -4,7 +4,10 @@ import torch.nn.functional as F
 import time
 import os
 import random
-import wandb
+try:
+    import wandb
+except Exception:
+    wandb = None
 import numpy as np
 import pandas as pd
 import logging
@@ -474,24 +477,34 @@ class FlowModule(LightningModule):
 
         num_batch = 1
 
-
-
-        samples= interpolant.heun_sample(
-            num_batch, sample_length, self.model
-        )
+        import time as _time
+        _t0 = _time.perf_counter()
+        if 'heun' in str(methods).lower():
+            samples = interpolant.heun_sample(
+                num_batch, sample_length, self.model
+            )
+        else:
+            samples = interpolant.sample(
+                num_batch, sample_length, self.model
+            )
+        _elapsed = _time.perf_counter() - _t0
         X = samples[0]
         C = samples[1]
         S = samples[2]
 
-        for i in range(num_batch):
-            X_i = X[i].unsqueeze(0)
-            C_i = C[i].unsqueeze(0)
-            S_i = S[i].unsqueeze(0)
-
-            p = Protein.from_XCS(X_i, C_i, S_i)
-            p.to_PDB(os.path.join(
-                self._sample_write_dir,
-                f'sample_{i}_idx_{batch_idx}_len_{sample_length}.pdb'))
+        timing_csv = os.path.join(self._sample_write_dir, 'timing.csv')
+        write_header = not os.path.exists(timing_csv)
+        with open(timing_csv, 'a') as tf:
+            if write_header:
+                tf.write('file,length,method,num_timesteps,wall_seconds\n')
+            for i in range(num_batch):
+                X_i = X[i].unsqueeze(0)
+                C_i = C[i].unsqueeze(0)
+                S_i = S[i].unsqueeze(0)
+                out_name = f'sample_{i}_idx_{batch_idx}_len_{sample_length}.pdb'
+                p = Protein.from_XCS(X_i, C_i, S_i)
+                p.to_PDB(os.path.join(self._sample_write_dir, out_name))
+                tf.write(f'{out_name},{sample_length},{methods},{num_timesteps},{_elapsed:.4f}\n')
 
 
     def predict_step_base_ss(self, batch, batch_idx):
@@ -628,8 +641,8 @@ class FlowModule(LightningModule):
     def predict_step_sym(self, batch, batch_idx):
         print(batch_idx, 'sym')
 
-
-        self.interpolant._sample_cfg.num_timesteps=500
+        num_timesteps = getattr(self._infer_cfg.interpolant.sampling, 'num_timesteps', 500)
+        self.interpolant._sample_cfg.num_timesteps = num_timesteps
         methods='cvode_sym'
 
         sym_mode=self._cfg.inference.sym

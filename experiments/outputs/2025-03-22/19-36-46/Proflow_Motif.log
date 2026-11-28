@@ -1,3 +1,0 @@
-[2025-03-22 19:36:46,895][__main__][INFO] - Starting inference with 1 GPUs
-[2025-03-22 19:36:46,895][__main__][INFO] - Saving results to /home/junyu/project/motif_test/base_neigh/../weight/motif/motifmodel_design_for_motif_zeros_updatemotif_area
-[2025-03-22 19:36:46,899][__main__][INFO] - Saving inference config to /home/junyu/project/motif_test/base_neigh/../weight/motif/motifmodel_design_for_motif_zeros_updatemotif_area/config.yaml

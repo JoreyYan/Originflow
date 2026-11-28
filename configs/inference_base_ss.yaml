@@ -1,21 +1,19 @@
-# Configuration for inference on SE(3) diffusion experiments.
+# Configuration for secondary-structure-conditioned monomer generation.
 defaults:
   - base_ss
   - _self_
 
-pdb_name:
-ss_list_str:
-design_task:
+pdb_name: null
+ss_list_str: null
+design_task: monomer_ss
 inference:
-
-  # Use this to write with date-time stamp.
-  lam:
-  name: basesself_design_for_monomer_sscondition
-  seed:
+  lam: 1.0
+  name: ss_conditioned_monomer
+  seed: 42
 
   ckpt_path: ../weight/motif_forbase_sscondition.ckpt
-
   output_dir: ../output/ss/
+  ss_file_path: ../data/alphabeta.txt
 
   use_gpu: True
   num_gpus: 1
@@ -36,21 +34,9 @@ inference:
     self_condition: True
 
   samples:
-
-    # Number of backbone samples per sequence length.
-    samples_per_length: 1
-
-    # Minimum sequence length to sample.
-    min_length: 40
-
-    # Maximum sequence length to sample.
-    max_length: 400
-
-    # gap between lengths to sample. i.e. this script will sample all lengths
-    # in range(min_length, max_length, length_step)
-    length_step: 10
-
-    # Subset of lengths to sample. If null, sample all targets.
+    samples_per_length: 10
+    min_length: 120
+    max_length: 120
+    length_step: 50
     length_subset: null
-
     overwrite: False

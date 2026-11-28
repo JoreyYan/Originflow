@@ -1,21 +1,15 @@
-# Configuration for inference on SE(3) diffusion experiments.
+# Configuration for point-group symmetry-constrained generation (Cn, Dn, T).
 defaults:
   - base
   - _self_
 
 inference:
-
-  # Use this to write with date-time stamp.
-  sym:
-  lam:
+  sym: C4
+  lam: 1.0
   name: motif_sym
-  seed:
+  seed: 42
 
-# ckpt motif
-
-#
   ckpt_path: ../weight/sym.ckpt
-
   output_dir: ../output/sym/
 
   use_gpu: True
@@ -33,25 +27,13 @@ inference:
       sample_schedule: linear
     sampling:
       methods: cvode
-      num_timesteps: 1000
+      num_timesteps: 500
     self_condition: True
 
   samples:
-
-    # Number of backbone samples per sequence length.
-    samples_per_length: 1
-
-    # Minimum sequence length to sample.
+    samples_per_length: 10
     min_length: 240
-
-    # Maximum sequence length to sample.
-    max_length: 240
-
-    # gap between lengths to sample. i.e. this script will sample all lengths
-    # in range(min_length, max_length, length_step)
+    max_length: 360
     length_step: 120
-
-    # Subset of lengths to sample. If null, sample all targets.
     length_subset: null
-
     overwrite: False

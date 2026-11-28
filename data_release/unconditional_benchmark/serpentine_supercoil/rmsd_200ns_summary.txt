@@ -1,0 +1,6 @@
+Detected trajectory length: 200.000 ns
+Full: mean=1.09 Å, sd=0.32 Å, slope=-0.003 Å/ns, min=0.56 Å, max=3.37 Å, n=20001
+Last 25%: mean=0.97 Å, sd=0.19 Å, slope=0.005 Å/ns, min=0.56 Å, max=1.92 Å, n=5001
+Last 50 ns: mean=0.97 Å, sd=0.19 Å, slope=0.005 Å/ns, min=0.56 Å, max=1.92 Å, n=5000
+Last 20 ns: mean=1.06 Å, sd=0.18 Å, slope=0.014 Å/ns, min=0.61 Å, max=1.81 Å, n=2001
+Last 10 ns: mean=1.12 Å, sd=0.12 Å, slope=-0.001 Å/ns, min=0.85 Å, max=1.61 Å, n=1001

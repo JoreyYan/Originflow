@@ -1,0 +1,9 @@
+Read 1 sets of 501 points, dt = 10
+
+                                      std. dev.    relative deviation of
+                       standard       ---------   cumulants from those of
+set      average       deviation      sqrt(n-1)   a Gaussian distribition
+                                                      cum. 3   cum. 4
+SS1  -1.626345e+06   1.341044e+03   5.997329e+01       0.110    0.087
+
+Set   1:  err.est. 69.4979  a 1  tau1 6.72769  tau2 410.72

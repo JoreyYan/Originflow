@@ -1,38 +1,37 @@
-# Configuration for inference on SE(3) diffusion experiments.
+# Configuration for target-conditioned protein binder design.
 defaults:
   - binder
   - _self_
 
 inference:
+  lam: 1.0
+  name: binder_design
+  seed: 42
 
-  # Use this to write with date-time stamp.
-  lam:
-  name: rcsb
-  seed:
   ckpt_path: ../weight/binder/binder.ckpt
-  output_dir: inference_outputs/
+  output_dir: ../output/binder/
 
   use_gpu: True
   num_gpus: 1
 
-  # 采样方法选择: "hotspot", "reference", 或 "basic"
+  # Sampling mode: "hotspot", "reference", or "basic"
   sampling_method: "hotspot"
 
-  # 通用参数
-  target_com_idx: [1, 2]  # 设计目标的com_idx列表
-  min_length: 90          # 最小序列长度
-  max_length: 200         # 最大序列长度
-  num_samples: 10        # 样本数量
-  
-  # sample_binder_bylength_hotspot 参数
-  hotspot: ["P81", "P83", "P91"]  # 热点残基列表
-  fixed_by_chain: [16]    # 固定的链ID
-  design_class_name: "1bj1"  # 设计类名称
-  base_path: "/home/junyu/project/binder_target/1bj1/preprocessed"  # 基础路径
-  ref_path: "/home/junyu/project/binder_target/1bj1/preprocessed/reference.pkl"  # 参考文件路径
-  
-  # sample_binder_bylength_reference 参数
-  fixed_com_idx: [1]      # 固定的com_idx
+  # Target complex & binder length range
+  target_com_idx: [1]
+  min_length: 50
+  max_length: 120
+  num_samples: 100
+
+  # Hotspot-centered sampling parameters (0-based indices in preprocessed reference.pkl)
+  hotspot: []
+  fixed_by_chain: [1]
+  design_class_name: "target_example"
+  base_path: "../output/binder/target_example"
+  ref_path: "../output/binder/target_example/reference.pkl"
+
+  # Reference-chain sampling parameters
+  fixed_com_idx: [1]
 
   interpolant:
     min_t: 1e-3
@@ -45,27 +44,14 @@ inference:
       corrupt: True
       sample_schedule: linear
     sampling:
-      num_timesteps: 1000
+      num_timesteps: 500
     self_condition: True
 
   samples:
-    # Number of backbone samples per sequence length.
     samples_per_length: 2
-
-    # Minimum sequence length to sample.
-    min_length: 100
-
-    # Maximum sequence length to sample.
+    min_length: 40
     max_length: 150
-
-    # gap between lengths to sample. i.e. this script will sample all lengths
-    # in range(min_length, max_length, length_step)
     length_step: 10
-
-    # Subset of lengths to sample. If null, sample all targets.
     length_subset: null
-
     overwrite: False
-
-    output_dir: /home/junyu/project/binder_target/1bj1/preprocessed/
-
+    output_dir: ../output/binder/

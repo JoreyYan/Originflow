@@ -1,4 +1,0 @@
-[2025-03-22 21:05:14,800][__main__][INFO] - Starting inference with 1 GPUs
-[2025-03-22 21:05:14,800][__main__][INFO] - Saving results to ../output/ss/motif_forbase_sscondition/basesself_design_for_monomer_sscondition
-[2025-03-22 21:05:14,804][__main__][INFO] - Saving inference config to ../output/ss/motif_forbase_sscondition/basesself_design_for_monomer_sscondition/config.yaml
-[2025-03-22 21:05:16,259][__main__][INFO] - Using devices: [0]
