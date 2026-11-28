@@ -82,7 +82,7 @@ class Pipeline:
 		self.tm_score_exec = tm_score_exec
 		self.tm_align_exec = tm_align_exec
 
-	def evaluate(self, input_dir, output_dir, info=None, clean=False, verbose=True,eva_pair=False):
+	def evaluate(self, input_dir, output_dir, info=None, clean=False, verbose=True, eva_pair=False, mode='base'):
 
 		##################
 		###   Set up   ###
@@ -101,7 +101,7 @@ class Pipeline:
 
 		# main pipeline
 		pdbs_dir = input_dir
-		sequences_dir=self._inverse_fold(pdbs_dir, output_dir, verbose)
+		sequences_dir=self._inverse_fold(pdbs_dir, output_dir, verbose, mode=mode)
 		#sequences_dir='./output'
 
 		structures_dir = self._fold(sequences_dir, output_dir, verbose)
@@ -207,13 +207,22 @@ class Pipeline:
 
 				if mode=='base':
 					fix_pos_dict=None
-					'''  for seq design for monomer or complex '''
-					# motif_designmask = pdbs_dir + '/motif_masks/' + domain_name + '_mask.npy'
-					# mask = np.loadtxt(os.path.join(motif_designmask))
-					# # 使用numpy.where找到所有值等于1的位置 in pdb index
-					# fix_pos=np.where(mask==1)[0]
-					# reindex_fix_pos = fix_pos+1
-					# fix_pos_dict={domain_name:{'A':reindex_fix_pos}}
+				elif mode=='motif':
+					fix_pos_dict=None
+					motif_designmask = os.path.join(pdbs_dir, 'motif_masks', domain_name + '_mask.npy')
+					if os.path.exists(motif_designmask):
+						mask = np.loadtxt(motif_designmask).ravel()
+						chain_arr = get_chain_residue_array(pdb_filepath)
+						chain_letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+						per_chain_fixed = {}
+						if len(chain_arr) == len(mask):
+							for cid in sorted(set(int(c) for c in chain_arr)):
+								c_indices = np.where(chain_arr == cid)[0]
+								rel_fixed = [int(idx - c_indices.min() + 1) for idx in c_indices if mask[idx] > 0.5]
+								per_chain_fixed[chain_letters[cid - 1]] = rel_fixed
+						else:
+							per_chain_fixed['A'] = [int(i + 1) for i in np.where(mask > 0.5)[0]]
+						fix_pos_dict = {domain_name: per_chain_fixed}
 
 
 

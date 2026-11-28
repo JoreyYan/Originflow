@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--input_dir", type=str, required=True, help="Directory containing generated .pdb files")
     parser.add_argument("--output_dir", type=str, required=True, help="Directory to save sequences, refolds, and metrics")
     parser.add_argument("--num_samples", type=int, default=8, help="Number of ProteinMPNN sequences per backbone (default: 8)")
+    parser.add_argument("--mode", type=str, default="base", choices=["base", "motif", "binder"], help="Inverse folding fixed-position mode (default: base)")
     parser.add_argument("--motif_filepath", type=str, default=None, help="Optional native motif PDB path for motif evaluation")
     args = parser.parse_args()
 
@@ -34,7 +35,7 @@ def main():
     if args.motif_filepath:
         info["motif_filepath"] = args.motif_filepath
 
-    pipeline.evaluate(args.input_dir, args.output_dir, info=info)
+    pipeline.evaluate(args.input_dir, args.output_dir, info=info, mode=args.mode)
 
 
 if __name__ == "__main__":

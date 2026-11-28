@@ -1,0 +1,56 @@
+[
+    {
+        "name": "3ixt_motif_88_seq_1",
+        "modelSeeds": [],
+        "sequences": [
+            {
+                "proteinChain": {
+                    "sequence": "MEEERKKLVEELKELMKKDPDSKVLIDLIAGLDLSDEDKLEALGAGLPKEKAEKIAKEIKELREKDPEKIKELGEKGRKKL",
+                    "count": 1
+                }
+            }
+        ]
+    },
+    {
+        "name": "2kl8_motif_4_seq_1",
+        "modelSeeds": [],
+        "sequences": [
+            {
+                "proteinChain": {
+                    "sequence": "MDLIITVTSKDEKVHEEAVELAKEFAKKNGAKVESEREGDKLKITVKGISEEELEKLKKEFEEFAKEKGVEVEIEVIES",
+                    "count": 1
+                }
+            }
+        ]
+    },
+    {
+        "name": "1bcf_motif_80_seq_1",
+        "modelSeeds": [],
+        "sequences": [
+            {
+                "proteinChain": {
+                    "sequence": "MEHPLVKEAIEKEEEAIERLKKIIEELKKLPETPELKELLEVLEEILEEEREHLEKLKELAKKGESEENKKEFGKLAEEIAEEEEEHRERLEKACEKAGIPEEIKEELLEDEEEAIELYEEIAEKLE",
+                    "count": 1
+                }
+            }
+        ]
+    },
+    {
+        "name": "6vw1_motif_28_seq_1",
+        "modelSeeds": [],
+        "sequences": [
+            {
+                "proteinChain": {
+                    "sequence": "VSEEEQQEKAAKRAGERGKRAAEQVKRLGESAAGDPEKVEEARKVAERLVKETMEDLERVAKQFGDKSEFPRKALEEAKKGIEEGFALLDKA",
+                    "count": 1
+                }
+            },
+            {
+                "proteinChain": {
+                    "sequence": "FVVKGDDVRQIAPGQTGVIADYNYKLPDDFMGCVLAWNTRNIDATSTGNYNYKYRLFRKSNLKPFERDISTEIYQAGSTPCNGVEGFNCYFPLQSYGFQPTNGVGYQPYRV",
+                    "count": 1
+                }
+            }
+        ]
+    }
+]
