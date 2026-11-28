@@ -35,11 +35,11 @@ plt.rcParams.update({
 })
 
 LABELS = {
-    "cvode_50":       "CVODE\n50 steps\n(50 NFE)",
-    "heun_pfode_25":  "PFODE-Heun\n25 steps\n(~50 NFE)",
-    "heun_pfode_50":  "PFODE-Heun\n50 steps\n(~100 NFE)",
-    "cvode_500":      "CVODE\n500 steps\n(500 NFE)",
-    "heun_pfode_500": "PFODE-Heun\n500 steps\n(~1000 NFE)",
+    "cvode_50":       "CVODE\n50s",
+    "heun_pfode_25":  "Heun\n25s",
+    "heun_pfode_50":  "Heun\n50s",
+    "cvode_500":      "CVODE\n500s",
+    "heun_pfode_500": "Heun\n500s",
 }
 COLORS = {
     "cvode_50":       "#66C2A5",
@@ -81,15 +81,25 @@ def main():
 
     # Panel B: Speed vs Designability Pareto Frontier (Wall-clock s/backbone vs scTM>=0.70)
     ax = axes[1]
+    offsets = {
+        "cvode_50":       (8, -2, "left"),
+        "heun_pfode_25":  (8, 2, "left"),
+        "heun_pfode_50":  (8, -2, "left"),
+        "cvode_500":      (-8, 2, "right"),
+        "heun_pfode_500": (-8, -4, "right"),
+    }
     for _, row in sum_df.iterrows():
         a = row["Arm"]
         mk = "o" if row["Solver"] == "CVODE" else "s"
         ax.scatter(row["Wallclock_s_per_backbone"], row["Succ_pLDDT70_scTM70_pct"],
                    s=95, color=COLORS.get(a, "#333333"), marker=mk, edgecolor="black", lw=0.6, zorder=5)
+        dx, dy, ha = offsets.get(a, (6, 4, "left"))
         ax.annotate(f"{row['Solver']} ({int(row['Steps'])}s)",
                     (row["Wallclock_s_per_backbone"], row["Succ_pLDDT70_scTM70_pct"]),
-                    textcoords="offset points", xytext=(6, 4), fontsize=7.6, fontweight="bold")
+                    textcoords="offset points", xytext=(dx, dy), ha=ha, fontsize=7.6, fontweight="bold")
     ax.set_xscale("log")
+    ax.set_xlim(1.1, 55)
+    ax.set_ylim(-2, 76)
     ax.set_xlabel("Wall-clock latency (s / backbone on RTX 4090, log)")
     ax.set_ylabel("Designability (% pLDDT ≥ 70 & scTM ≥ 0.70)")
     ax.set_title("B. Compute-Quality Pareto Trade-off")
@@ -100,18 +110,18 @@ def main():
     div_vals = sum_df["Designable_Diversity_Ratio"] * 100.0
     h_vals = sum_df["Mean_Helix_Frac"] * 100.0
     e_vals = sum_df["Mean_Strand_Frac"] * 100.0
-    ax.bar(x - 0.25, div_vals, width=0.25, color="#CC79A7", label="Diversity (clusters/designable %)")
+    ax.bar(x - 0.25, div_vals, width=0.25, color="#CC79A7", label="Diversity (complete-linkage %)")
     ax.bar(x,        h_vals,   width=0.25, color="#E69F00", label="Mean α-helix (%)")
     ax.bar(x + 0.25, e_vals,   width=0.25, color="#56B4E9", label="Mean β-strand (%)")
     ax.set_xticks(x)
-    ax.set_xticklabels(xlabels, fontsize=7.6)
+    ax.set_xticklabels(xlabels, fontsize=7.4)
     ax.set_ylabel("Percentage (%)")
     ax.set_title("C. Diversity & Secondary Structure Balance")
-    ax.set_ylim(0, 108)
+    ax.set_ylim(0, 130)
     ax.grid(axis="y", alpha=0.25, lw=0.6)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#DDDDDD", fontsize=7.0)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#DDDDDD", fontsize=6.9, ncol=1)
 
-    fig.suptitle("Controlled 2×2 + Matched-NFE Sampler Ablation (OriginFlow motif.ckpt, 40–390 aa, n=80/arm)", fontsize=11.0, fontweight="bold", y=0.98)
+    fig.suptitle("Controlled 2×2 Sampler Ablation (OriginFlow motif.ckpt, 40–390 aa, matched n=40/arm, 1 NFE/step)", fontsize=10.8, fontweight="bold", y=0.98)
     for ext in ("png", "pdf"):
         outp = os.path.join(FIG_DIR, f"SI_Fig_sampler_ablation_2x2.{ext}")
         fig.savefig(outp, dpi=300, bbox_inches="tight")

@@ -24,10 +24,10 @@ OUT_RELEASE = os.path.join(REPO_ROOT, "data_release", "unconditional_benchmark",
 
 ARM_SPECS = [
     ("cvode_50",       "CVODE",      50,   50),
-    ("heun_pfode_25",  "PFODE-Heun", 25,   50),
-    ("heun_pfode_50",  "PFODE-Heun", 50,  100),
+    ("heun_pfode_25",  "PFODE-Heun", 25,   25),
+    ("heun_pfode_50",  "PFODE-Heun", 50,   50),
     ("cvode_500",      "CVODE",     500,  500),
-    ("heun_pfode_500", "PFODE-Heun",500, 1000),
+    ("heun_pfode_500", "PFODE-Heun",500,  500),
 ]
 
 
@@ -65,7 +65,8 @@ def run_tmalign_pair(pair):
         )
         tms = re.findall(r"TM-score=\s*([0-9.]+)", res.stdout)
         if len(tms) >= 2:
-            return max(float(tms[0]), float(tms[1]))
+            # Symmetric mean TM-score avoids length-asymmetry chaining (short helix inside long bundle)
+            return 0.5 * (float(tms[0]) + float(tms[1]))
         elif len(tms) == 1:
             return float(tms[0])
     except Exception:
@@ -74,7 +75,10 @@ def run_tmalign_pair(pair):
 
 
 def compute_diversity(pdb_paths):
-    """Compute mean pairwise TM-score and single-linkage cluster ratio (TM>=0.5) among designable backbones."""
+    """Compute mean pairwise TM-score and complete-linkage cluster ratio (TM>=0.5) among designable backbones."""
+    from scipy.cluster.hierarchy import linkage, fcluster
+    from scipy.spatial.distance import squareform
+
     n = len(pdb_paths)
     if n == 0:
         return float("nan"), 0, float("nan")
@@ -94,23 +98,15 @@ def compute_diversity(pdb_paths):
     valid_scores = [s for s in scores if np.isfinite(s)]
     mean_tm = float(np.mean(valid_scores)) if valid_scores else float("nan")
 
-    # Single-linkage clustering at TM >= 0.50 (standard designability diversity metric)
-    parent = list(range(n))
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[ra] = rb
-
+    # Complete-linkage clustering at symmetric TM >= 0.50 (distance <= 0.50), matching Fig. 2E
+    dist_mat = np.zeros((n, n), dtype=float)
     for (i, j), s in zip(idx_pairs, scores):
-        if np.isfinite(s) and s >= 0.50:
-            union(i, j)
-
-    n_clusters = len(set(find(i) for i in range(n)))
+        d = max(0.0, 1.0 - (s if np.isfinite(s) else 0.0))
+        dist_mat[i, j] = d
+        dist_mat[j, i] = d
+    Z = linkage(squareform(dist_mat), method="complete")
+    labels = fcluster(Z, t=0.50, criterion="distance")
+    n_clusters = int(len(set(labels)))
     cluster_ratio = n_clusters / n
     return mean_tm, n_clusters, cluster_ratio
 
@@ -177,6 +173,12 @@ def main():
         df["solver"] = solver
         df["steps"] = steps
         df["nfe"] = nfe
+        raw_n = len(df)
+        # If an arm has >5 samples per length (e.g. cvode_50 n=80), save full table and
+        # evaluate on the exact matched first-5-per-length (n=40) subset so all 5 arms match N=40.
+        if c_len is not None and raw_n > 40:
+            df.to_csv(os.path.join(OUT_RELEASE, f"{arm_name}_full{raw_n}_info.csv"), index=False)
+            df = df.sort_values([c_len, c_dom]).groupby(c_len, as_index=False).head(5).reset_index(drop=True)
 
         n_tot = len(df)
         sctm = df[c_tm].astype(float)
@@ -220,7 +222,7 @@ def main():
             "NFE": nfe,
             "N_samples": n_tot,
             "Wallclock_Total_s": round(wall_total, 2),
-            "Wallclock_s_per_backbone": round(wall_total / max(n_tot, 1), 3),
+            "Wallclock_s_per_backbone": round(wall_total / max(raw_n, 1), 3),
             "Pure_Sampling_s_per_backbone": round(pure_per_sample, 3) if np.isfinite(pure_per_sample) else np.nan,
             "Mean_scTM": round(float(sctm.mean()), 4),
             "Mean_scRMSD_A": round(float(scrmsd.mean()), 3),

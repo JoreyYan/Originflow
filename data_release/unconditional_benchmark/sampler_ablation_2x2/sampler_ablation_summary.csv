@@ -1,0 +1,6 @@
+Arm,Solver,Steps,NFE,N_samples,Wallclock_Total_s,Wallclock_s_per_backbone,Pure_Sampling_s_per_backbone,Mean_scTM,Mean_scRMSD_A,Mean_pLDDT,Succ_pLDDT70_scTM50_pct,Succ_pLDDT70_scTM70_pct,Succ_pLDDT70_scTM80_pct,Succ_scRMSD_le2A_pct,Succ_pLDDT70_scRMSD_le2A_pct,N_Designable_TM50,Designable_Mean_Pairwise_TM,Designable_Clusters_TM05,Designable_Diversity_Ratio,Mean_Helix_Frac,Mean_Strand_Frac,Mean_Coil_Frac
+cvode_50,CVODE,50,50,40,246.77,3.085,,0.8282,3.328,77.13,75.0,65.0,60.0,52.5,50.0,30,0.3349,26,0.8667,0.876,0.12,0.004
+heun_pfode_25,PFODE-Heun,25,25,40,65.57,1.639,,0.4016,12.204,45.78,7.5,2.5,0.0,5.0,5.0,3,0.3453,3,1.0,0.65,0.342,0.008
+heun_pfode_50,PFODE-Heun,50,50,40,125.09,3.127,,0.6034,8.374,57.43,25.0,15.0,15.0,12.5,7.5,10,0.3218,9,0.9,0.742,0.254,0.004
+cvode_500,CVODE,500,500,40,1153.53,28.838,,0.8057,4.0,75.65,70.0,67.5,60.0,55.0,52.5,28,0.3174,27,0.9643,0.813,0.182,0.004
+heun_pfode_500,PFODE-Heun,500,500,40,1221.37,30.534,,0.7954,3.628,69.85,60.0,55.0,52.5,45.0,40.0,24,0.3288,23,0.9583,0.773,0.223,0.004

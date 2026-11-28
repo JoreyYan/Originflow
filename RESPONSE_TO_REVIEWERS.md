@@ -49,14 +49,22 @@ We have resolved both parts of this comment completely:
 > *The PFODE–Heun sampler is evaluated at 50 steps, whereas the baseline uses 500 steps. This comparison does not by itself distinguish effects of the solver from effects of the step budget. Please provide matched-step comparisons or other suitable ablations and report computational cost alongside refoldability and diversity.*
 
 **Response**:  
-We have carried out a controlled 2×2 + NFE-matched factorial ablation using the identical checkpoint (`weight/motif.ckpt`), random seed (`42`), length grid (`40, 90, 140, 190, 240, 290, 340, 390` aa), and unified ProteinMPNN (8 seqs/backbone) + ESMFold v1 evaluation pipeline across five arms:
-- `CVODE` at **50 steps** (`50` NFE),
-- `PFODE-Heun` at **25 steps** (`~50` NFE, compute-matched to `CVODE-50`),
-- `PFODE-Heun` at **50 steps** (`~100` NFE, step-matched to `CVODE-50`),
-- `CVODE` at **500 steps** (`500` NFE), and
-- `PFODE-Heun` at **500 steps** (`~1,000` NFE, step-matched to `CVODE-500`).
+We performed a strictly controlled 2×2 + low-step factorial ablation using the identical checkpoint (`weight/motif.ckpt`), random seed (`42`), length grid (`40, 90, 140, 190, 240, 290, 340, 390` aa; matched `n = 40` backbones per arm, 5 per length), and unified ProteinMPNN (8 sequences/backbone) + ESMFold (`esmfold_v1`) evaluation pipeline on a single NVIDIA RTX 4090 GPU (`scripts/reproduce/run_sampler_ablation_2x2.sh`, `data_release/unconditional_benchmark/sampler_ablation_2x2/sampler_ablation_summary.csv`, and **SI Fig. S_Sampler**). Note that our quasi-Heun `PFODE-Heun` step (`data/interpolant.py`, `heun_sample`) evaluates the neural network once per timestep (**1 NFE/step**), matching `CVODE` in both NFE and wall-clock cost per step:
 
-Full quantitative results (wall-clock latency per backbone on NVIDIA RTX 4090, refoldability at `scTM ≥ 0.50/0.70/0.80` and `scRMSD ≤ 2.0 Å`, single-linkage TMalign diversity, and secondary-structure fractions) are reported in **SI Table S_Sampler** and **SI Fig. S_Sampler**: `[INSERT_SAMPLER_ABLATION_RESULTS_UPON_COMPLETION]`. The main text conclusions (§3.1) have been revised accordingly to distinguish solver-specific behavior from integration step budget.
+| Arm (Matched `n = 40`) | Solver | Steps / NFE | RTX 4090 Latency (s/backbone) | `pLDDT≥70 & scTM≥0.50` | `≥0.70` | `scRMSD≤2.0 Å` | Complete-Linkage Diversity (TM≥0.50) | Mean α-Helix / β-Strand |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CVODE-50` | CVODE | 50 / 50 | **3.09 s** | **75.0%** | **65.0%** | **50.0%** | 86.7% (26/30) | 87.6% / 12.0% |
+| `PFODE-Heun-25` | PFODE-Heun | 25 / 25 | 1.64 s | 7.5% | 2.5% | 5.0% | 100.0% (3/3) | 65.0% / 34.2% |
+| `PFODE-Heun-50` | PFODE-Heun | 50 / 50 | 3.13 s | 25.0% | 15.0% | 7.5% | 90.0% (9/10) | 74.2% / 25.4% |
+| `CVODE-500` | CVODE | 500 / 500 | 28.84 s | **70.0%** | **67.5%** | **52.5%** | **96.4%** (27/28) | 81.3% / 18.2% |
+| `PFODE-Heun-500` | PFODE-Heun | 500 / 500 | 30.53 s | 60.0% | 55.0% | 40.0% | 95.8% (23/24) | **77.3% / 22.3%** |
+
+These controlled results clearly disentangle **step budget** from **solver choice**:
+1. **Effect of step budget**: Moving from 50 to 500 steps increases structural diversity (`86.7% → 96.4%` for `CVODE`) and β-strand representation (`12.0% → 18.2%` for `CVODE`). For `PFODE-Heun`, increasing steps from 25–50 to 500 is critical (`7.5% / 25.0% → 60.0%` at `scTM ≥ 0.50`; `5.0% / 7.5% → 40.0%` at `scRMSD ≤ 2.0 Å`) because the released `heun_step_SO3` implementation applies a conservative per-step rotational trust-region cap (`theta_max = 6.5°/step`), which bottlenecks $\mathrm{SO}(3)$ convergence at ≤50 steps.
+2. **Effect of solver at matched compute (500 steps, ~29–31 s/backbone)**: `CVODE-500` achieves higher refoldability than `PFODE-Heun-500` (`70.0%` vs. `60.0%` at `scTM ≥ 0.50`; `52.5%` vs. `40.0%` at `scRMSD ≤ 2.0 Å`) at nearly identical cluster diversity (`96.4%` vs. `95.8%`), whereas `PFODE-Heun-500` shifts secondary-structure balance toward higher β-strand content (`22.3%` vs. `18.2%`) and reduced α-helical bias (`77.3%` vs. `81.3%`).
+3. **Compute–quality Pareto frontier**: When fast inference is prioritized, `CVODE-50` (`3.09 s/backbone`, **9.3× faster** than 500 steps) retains high refoldability (`75.0%` at `scTM ≥ 0.50`, `50.0%` at `scRMSD ≤ 2.0 Å`), outperforming `PFODE-Heun-50` at the exact same wall-clock budget.
+
+We have revised §3.1 and Discussion accordingly so that all claims regarding `PFODE-Heun` vs. `CVODE` strictly reflect these matched-step and matched-NFE findings.
 
 ---
 

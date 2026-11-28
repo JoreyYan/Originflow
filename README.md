@@ -28,11 +28,13 @@ Official implementation and data release for:
 ├── configs/                  # Training and task-specific inference YAML configurations
 ├── data/                     # SE(3) flow-matching interpolants (CVODE, PFODE-Heun), loaders, SS utilities
 ├── data_release/             # Organized manuscript data: C42 crystal/design, 20 binders, CD/TM/SPR, benchmarks
-├── evaluations/              # ProteinMPNN + ESMFold refolding evaluation pipeline
-├── examples/                 # Example motif CSVs, preprocessed .pkl files, and motif+SS inputs
+├── evaluations/              # ProteinMPNN + ESMFold refolding evaluation pipeline (base, motif, binder modes)
+├── examples/                 # Example motif CSVs, preprocessed .pkl files, binder 5O45, and motif+SS inputs
 ├── experiments/              # Training and inference entry scripts (Originflow_*.py)
+├── figures_revised/          # Publication-grade redrawn figures (vector PDF + 300 DPI PNG)
 ├── models/                   # FlowModel, FlowModule, IPA Transformer, local GNN, SymGen
-├── scripts/reproduce_legacy/ # Archived figure-generation and analysis scripts
+├── scripts/reproduce/        # Clean reproducible audit, benchmark, and figure-plotting scripts
+├── scripts/reproduce_legacy/ # Archived original figure-generation scripts
 ├── utils/                    # Structure conversion, motif/symmetry summary, and AF3 helpers
 ├── weight/                   # Place downloaded checkpoints here (see Checkpoints below)
 └── Originflows.yml           # Conda environment specification

@@ -1906,10 +1906,6 @@ class Interpolant_10:
             # Process model output.
             pred_trans_1 = model_out['pred_trans']
             pred_rotmats_1 = model_out['pred_rotmats']
-            clean_traj.append(
-                (pred_trans_1.detach().cpu(), pred_rotmats_1.detach().cpu())
-            )
-
 
             # Take reverse step
             d_t = t_2 - t_1
@@ -1926,7 +1922,7 @@ class Interpolant_10:
 
             rotmats_t_2 = self.heun_step_SO3(
                 d_t, t_1, pred_rotmats_1, rotmats_t_1)
-            prot_traj.append((trans_t_2, rotmats_t_2))
+            prot_traj = [(trans_t_2.detach(), rotmats_t_2.detach())]
             t_1 = t_2
 
         # We only integrated to min_t, so need to make a final step
@@ -1940,10 +1936,6 @@ class Interpolant_10:
             model_out = model(batch)
         pred_trans_1 = model_out['pred_trans']
         pred_rotmats_1 = model_out['pred_rotmats']
-        clean_traj.append(
-            (pred_trans_1.detach().cpu(), pred_rotmats_1.detach().cpu())
-        )
-        prot_traj.append((pred_trans_1, pred_rotmats_1))
 
         # Convert trajectories to atom37.
         # atom37_traj = all_atom.transrot_to_atom37(prot_traj, res_mask)
