@@ -37,22 +37,27 @@ Official implementation and data release for:
 ├── scripts/reproduce_legacy/ # Archived original figure-generation scripts
 ├── utils/                    # Structure conversion, motif/symmetry summary, and AF3 helpers
 ├── weight/                   # Place downloaded checkpoints here (see Checkpoints below)
-└── Originflows.yml           # Conda environment specification
+├── Originflows.yml           # Conda environment for OriginFlow generation (PyTorch 2.3 / CUDA 12.1)
+└── esmfold_env.yml           # Conda environment for ProteinMPNN + ESMFold evaluation (PyTorch 1.12 / CUDA 11.3)
 ```
 
 ---
 
 ## Installation
 
-Two Conda environments are used:
+Two Conda environments are used (generation uses modern PyTorch 2.3+; refolding evaluation uses original ESMFold `esmfold_v1` with PyTorch 1.12 / OpenFold):
 
 1. **OriginFlow generation environment**:
    ```bash
    conda env create -f Originflows.yml
    conda activate proflow
    ```
-2. **Sequence design & refolding evaluation environment** (ProteinMPNN + ESMFold):
-   Configure an ESMFold/Genie-compatible environment and run the scripts under `evaluations/pipeline/`.
+2. **Sequence design & refolding evaluation environment** (ProteinMPNN + ESMFold `esmfold_v1`):
+   ```bash
+   conda env create -f esmfold_env.yml
+   conda activate esmfold
+   ```
+   > Precompiled `TMscore` and `TMalign` Linux binaries are bundled under `evaluations/TMscore/`. On first run, `esmfold_v1` automatically downloads its pretrained weights via `torch.hub`.
 
 ---
 
@@ -144,9 +149,41 @@ python evaluations/pipeline/evaluate_binder_pdb.py \
 
 ### Quick Verification (All 7 Modes + Evaluation)
 ```bash
-GEN_PY=/path/to/originflow/bin/python \
+GEN_PY=/path/to/proflow/bin/python \
 EVAL_PY=/path/to/esmfold/bin/python \
 bash scripts/smoke_test_all.sh
+```
+
+---
+
+## Reproducing Manuscript Figures & Revision Benchmarks
+
+All figure-plotting and biophysical audit scripts read relative paths under `data_release/` and run on CPU in seconds:
+
+```bash
+# Re-generate all revised main & SI figures into figures_revised/
+python scripts/reproduce/plot_fig2_unconditional.py
+python scripts/reproduce/plot_fig3_controllable.py
+python scripts/reproduce/plot_fig4_ss_and_sym.py
+python scripts/reproduce/plot_fig5_biophysical.py
+python scripts/reproduce/plot_si_sampler_ablation.py
+python scripts/reproduce/plot_si_motif17_scaffold.py
+
+# Re-run biophysical and benchmark audits
+python scripts/reproduce/analyze_tm_rigorous.py
+python scripts/reproduce/export_spr_and_plot_all19.py
+python scripts/reproduce/analyze_motif_ss_denominators.py
+python scripts/reproduce/analyze_fig2d_matched240.py
+```
+
+To re-run the full GPU revision benchmarks (5-arm controlled CVODE vs. PFODE–Heun sampler ablation, and 17-Motif independent reproduction with full-scaffold self-consistency):
+
+```bash
+GEN_PY=/path/to/proflow/bin/python EVAL_PY=/path/to/esmfold/bin/python \
+bash scripts/reproduce/run_sampler_ablation_2x2.sh
+
+GEN_PY=/path/to/proflow/bin/python EVAL_PY=/path/to/esmfold/bin/python \
+bash scripts/reproduce/run_motif17_full_benchmark.sh
 ```
 
 ---

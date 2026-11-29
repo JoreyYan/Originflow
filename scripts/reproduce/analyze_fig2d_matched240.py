@@ -8,12 +8,16 @@ Addresses Reviewer 2 Comment 2(1) and Reviewer 1 Major Comment #1:
   (scTM >= 0.50 vs 0.60, 0.70, 0.80, 0.90), and length-capped subsets (<=400 aa, <=500 aa, <=600 aa)
   so manuscript prose matches every curve exactly.
 """
+import argparse
 import os
 import pandas as pd
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BENCH_DIR = os.path.join(REPO_ROOT, "data_release", "unconditional_benchmark")
-EVA_FIG1 = "/home/junyu/project/frame-flow-main/eva/fig1"
+_parser = argparse.ArgumentParser(add_help=False)
+_parser.add_argument("--extra_bench_dir", default=os.environ.get("ORIGINFLOW_EXTRA_BENCH_DIR", ""))
+_args, _ = _parser.parse_known_args()
+EVA_FIG1 = _args.extra_bench_dir
 OUT_CSV = os.path.join(BENCH_DIR, "fig2d_verified_comparison.csv")
 
 

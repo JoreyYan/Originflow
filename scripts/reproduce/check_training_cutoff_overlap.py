@@ -3,16 +3,18 @@
 
 Addresses Reviewer 1 Major Comment #1:
 - Verifies exact PDB deposition/release cutoff date from the local mmCIF mirror
-  used to construct OriginFlow's training metadata (/media/junyu/DATA/mmcif).
+  used to construct OriginFlow's training metadata (passed via --data_root or
+  ORIGINFLOW_DATA_ROOT).
 - Checks PDB ID overlap between all 17 motif-scaffolding benchmark PDBs,
   4 motif+SS benchmark PDBs, and 3 wet-lab binder target PDBs against:
     (a) mmcif/allchainprocessd/metadata.csv (base/motif monomer & multimer corpus)
     (b) mmcif/allchainprocessd/metadata_homoer.csv (homomer corpus)
     (c) pdbbind.csv (PDBbind binder fine-tuning corpus)
-    (d) serialized training .pkl manifests (if present on /media/junyu/DATA)
+    (d) serialized training .pkl manifests (if present under --data_root)
 - Reports honest, transparent overlap findings so the manuscript makes no
   unsupported temporal-exclusion claims.
 """
+import argparse
 import os
 import re
 import gzip
@@ -24,7 +26,10 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_CSV = os.path.join(REPO_ROOT, "data_release", "motif_and_ss", "training_cutoff_and_overlap_audit.csv")
 OUT_SUMMARY = os.path.join(REPO_ROOT, "data_release", "motif_and_ss", "training_corpus_audit_summary.txt")
 
-DATA_ROOT = "/media/junyu/DATA"
+_parser = argparse.ArgumentParser(add_help=False)
+_parser.add_argument("--data_root", default=os.environ.get("ORIGINFLOW_DATA_ROOT", ""))
+_args, _ = _parser.parse_known_args()
+DATA_ROOT = _args.data_root
 META_ALL = os.path.join(DATA_ROOT, "mmcif", "allchainprocessd", "metadata.csv")
 META_HOMO = os.path.join(DATA_ROOT, "mmcif", "allchainprocessd", "metadata_homoer.csv")
 PDBBIND_CSV = os.path.join(DATA_ROOT, "pdbbind.csv")

@@ -9,8 +9,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
-GEN_PY="${GEN_PY:-/home/junyu/mambaforge/bin/python}"
-EVAL_PY="${EVAL_PY:-/home/junyu/mambaforge/envs/esmfold/bin/python}"
+GEN_PY="${GEN_PY:-python}"
+EVAL_PY="${EVAL_PY:-python}"
 OUT_BASE="${OUT_BASE:-$REPO_ROOT/output/motif17_full_rerun}"
 NUM_SAMPLES="${NUM_SAMPLES:-100}"
 NUM_SEQS="${NUM_SEQS:-8}"
