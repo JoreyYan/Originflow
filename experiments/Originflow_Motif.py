@@ -119,6 +119,10 @@ class Sampler:
 
             log.info(f'Generating {num_samples} scaffolds for {domain} on {device}')
             for i in tqdm.tqdm(range(num_samples), desc=domain):
+                out_pdb = os.path.join(case_dir, f'{domain}_motif_{i}.pdb')
+                out_mask = os.path.join(case_dir, 'motif_masks', f'{domain}_motif_{i}_mask.npy')
+                if os.path.exists(out_pdb) and os.path.exists(out_mask):
+                    continue
                 sampler = MotifSamplerMultiChain(input_str)
                 final_output = sampler.get_final_output()
                 init_motif, fixed_mask, aa_motifed, indices_mask, chain_ids = process_input(final_output, ref_data)

@@ -210,8 +210,14 @@ class Pipeline:
 				elif mode=='motif':
 					fix_pos_dict=None
 					motif_designmask = os.path.join(pdbs_dir, 'motif_masks', domain_name + '_mask.npy')
+					motif_chainmask = os.path.join(pdbs_dir, 'motif_masks', domain_name + '_Chain_mask.npy')
 					if os.path.exists(motif_designmask):
 						mask = np.loadtxt(motif_designmask).ravel()
+						# Chroma Protein.to_PDB sorts chains in ascending chain-ID order; reorder mask to match PDB order
+						if os.path.exists(motif_chainmask):
+							cm = np.loadtxt(motif_chainmask).ravel()
+							if len(cm) == len(mask) and len(set(cm)) > 1:
+								mask = mask[np.argsort(cm, kind='stable')]
 						chain_arr = get_chain_residue_array(pdb_filepath)
 						chain_letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 						per_chain_fixed = {}
