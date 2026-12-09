@@ -117,39 +117,49 @@ class Sampler:
             _, _, _, indices_mask, _ = process_input(final_output, ref_data)
             np.savetxt(os.path.join(case_dir, 'motif_masks', f'{domain}_motif_native_mask.npy'), indices_mask)
 
+            base_seed = int(self._infer_cfg.seed) if self._infer_cfg.seed is not None else 42
             log.info(f'Generating {num_samples} scaffolds for {domain} on {device}')
             for i in tqdm.tqdm(range(num_samples), desc=domain):
                 out_pdb = os.path.join(case_dir, f'{domain}_motif_{i}.pdb')
                 out_mask = os.path.join(case_dir, 'motif_masks', f'{domain}_motif_{i}_mask.npy')
                 if os.path.exists(out_pdb) and os.path.exists(out_mask):
                     continue
-                sampler = MotifSamplerMultiChain(input_str)
-                final_output = sampler.get_final_output()
-                init_motif, fixed_mask, aa_motifed, indices_mask, chain_ids = process_input(final_output, ref_data)
-
-                chain_idx = torch.tensor(chain_ids).unsqueeze(0)
-                fixed_mask = fixed_mask.unsqueeze(0)
-                bbatoms = torch.tensor(init_motif)[..., [0, 1, 2, 4], :].unsqueeze(0).to(device).float()
-                sample_length = bbatoms.shape[1]
 
                 sampling_method = getattr(self._infer_cfg.interpolant.sampling, 'sampling_method', 'euler')
-                X, C, S = self._flow_module.interpolant.hybrid_motif_sample(
-                    1,
-                    [sample_length],
-                    self._flow_module.model,
-                    chain_idx=chain_idx.to(device),
-                    native_X=bbatoms.to(device),
-                    fixed_mask=fixed_mask.to(device),
-                    sampling_method=sampling_method,
-                )
+                for attempt in range(8):
+                    try:
+                        set_global_seed(base_seed * 10000 + i * 37 + attempt)
+                        sampler = MotifSamplerMultiChain(input_str)
+                        final_output = sampler.get_final_output()
+                        init_motif, fixed_mask, aa_motifed, indices_mask, chain_ids = process_input(final_output, ref_data)
 
-                native_aatype = torch.tensor(aa_motifed).unsqueeze(0).to(S.device)
-                S = native_aatype * fixed_mask.to(S.device)
-                p = Protein.from_XCS(X, C, S)
+                        chain_idx = torch.tensor(chain_ids).unsqueeze(0)
+                        fixed_mask = fixed_mask.unsqueeze(0)
+                        bbatoms = torch.tensor(init_motif)[..., [0, 1, 2, 4], :].unsqueeze(0).to(device).float()
+                        sample_length = bbatoms.shape[1]
 
-                p.to_PDB(os.path.join(case_dir, f'{domain}_motif_{i}.pdb'))
-                np.savetxt(os.path.join(case_dir, 'motif_masks', f'{domain}_motif_{i}_mask.npy'), fixed_mask.cpu().numpy())
-                np.savetxt(os.path.join(case_dir, 'motif_masks', f'{domain}_motif_{i}_Chain_mask.npy'), C.squeeze(0).cpu().numpy())
+                        X, C, S = self._flow_module.interpolant.hybrid_motif_sample(
+                            1,
+                            [sample_length],
+                            self._flow_module.model,
+                            chain_idx=chain_idx.to(device),
+                            native_X=bbatoms.to(device),
+                            fixed_mask=fixed_mask.to(device),
+                            sampling_method=sampling_method,
+                        )
+
+                        native_aatype = torch.tensor(aa_motifed).unsqueeze(0).to(S.device)
+                        S = native_aatype * fixed_mask.to(S.device)
+                        p = Protein.from_XCS(X, C, S)
+
+                        p.to_PDB(out_pdb)
+                        np.savetxt(out_mask, fixed_mask.cpu().numpy())
+                        np.savetxt(os.path.join(case_dir, 'motif_masks', f'{domain}_motif_{i}_Chain_mask.npy'), C.squeeze(0).cpu().numpy())
+                        break
+                    except Exception as exc:
+                        log.warning(f'Retry {attempt + 1}/8 for {domain}_motif_{i} after error: {exc}')
+                        if attempt == 7:
+                            raise
 
 
 @hydra.main(version_base=None, config_path="../configs", config_name="inference_motif")

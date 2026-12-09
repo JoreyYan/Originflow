@@ -32,7 +32,7 @@ for TASK_NAME in 6EXZ_med 5YUI 5WN9 5TRV_med 6VW1; do
     fi
     echo "[$(date '+%H:%M:%S')] [$TASK_NAME] Topping up from $N_NOW -> 100 (attempt $ATTEMPT)..."
     OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 "$GEN_PY" experiments/Originflow_Motif.py \
-      inference.seed=42 \
+      inference.seed=$((42 + ATTEMPT)) \
       inference.name="motif17_rerun" \
       inference.csv_path="$TASK_CSV" \
       inference.pkl_folder_path="../examples/rf_pdb_pkl/" \

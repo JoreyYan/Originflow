@@ -61,7 +61,7 @@ def main():
     n_rmsd = int((sum_df["Success_Motif_and_scRMSD2_Count"] > 0).sum())
 
     b1 = axA.bar(x - w, sum_df["Success_Motif_Pct"], width=w, color="#009E73", edgecolor="white", lw=0.4,
-                 label=f"Motif standard: pLDDT > 70 & motif RMSD < 1.0 Å ({n_std}/17 solved)")
+                 label=f"Motif standard: pLDDT > 70 & motif Cα RMSD < 1.0 Å ({n_std}/17 solved)")
     b2 = axA.bar(x,     sum_df["Success_Motif_and_scTM05_Pct"], width=w, color="#0072B2", edgecolor="white", lw=0.4,
                  label=f"Joint motif + full-scaffold scTM ≥ 0.50 ({n_tm}/17 solved)")
     b3 = axA.bar(x + w, sum_df["Success_Motif_and_scRMSD2_Pct"], width=w, color="#D55E00", edgecolor="white", lw=0.4,
